@@ -1,0 +1,27 @@
+#summary Code testing documentation.
+
+= Overview =
+
+Simian source includes unit and integration tests written with [http://code.google.com/p/pymox/ pymox].
+
+= Run Tests =
+
+Run {{{make test}}} from the Simian src root to run all unit tests.
+
+For each test module you should see output something like below:
+
+{{{
+
+Testing x509_test
+.......................................................
+----------------------------------------------------------------------
+Ran 55 tests in 0.018s
+
+OK
+}}}
+
+If any test fails and you haven't modified the code, you're likely missing a dependency. See [AdminSetup AdminSetup wiki] how to resolve dependencies.
+
+
+<br/><br/>
+This wiki is a work in progress; please check back.

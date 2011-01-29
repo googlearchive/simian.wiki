@@ -1,0 +1,82 @@
+#summary How to manipulate packages on the Simian server.
+#labels Administration
+
+= Overview =
+
+Simian ships with a command line tool, {{{simianadmin}}}, allowing administrators to manipulate packages on the Simian server.  
+
+= Command Line Interface =
+{{{
+    usage: simian [command] [command_options] ...
+
+    --upload
+        upload a software package to Simian.
+    --download
+        download a software package from Simian.
+    --delete
+        delete a software package from Simian.
+    --edit
+        edit a software package info currently on Simian.
+    --package [filename or package name]
+        for upload, specify the location.
+        for deletion and edit, specify the name.
+    --description [str description]
+        for upload, specify description of the upload.
+    --display_name [str display name]
+        for upload, specify the human-readable display name of the upload.
+    --edit_pkginfo
+        when uploading a package, run an editor on the generated package info
+        before submitting it to the Simian server.
+    --forced_install
+        when uploading a package, add "forced_install" bool to package info.
+    --catalogs [unstable,testing,stable]
+        specify the catalog names to target; comma delimited string
+    --manifests [unstable,testing,stable]
+        specify the manifest names to target; comma delimited string
+    --install_types [managed_installs,managed_updates,type3]
+        specify the install types of upload; comma delimited string
+    --list_packages
+        lists all packages of given --install_types and --catalogs.
+    --server [hostname(:port)]
+        specify the Simian server location
+    --debug
+        output debugging information
+
+    --help
+        this text
+}}}
+
+ * Required upload params: package, catalogs, install_types, description.
+ * Valid manifests/catalogs are: unstable, testing, stable
+ * Valid install_types are: managed_installs, managed_updates, optional_installs, managed_uninstalls
+ * Any specified manifest must be accompanied by a catalog of the same name; the inverse is not required, however.
+
+= Examples =
+
+=== Upload update package to the unstable track ===
+{{{
+simianadmin --upload --package foo.dmg --catalogs unstable --manifests unstable --install_types managed_updates --description "Foo Desc"
+}}}
+
+=== Set the update package to both the unstable and testing tracks ===
+
+To modify the tracks of a package you previously uploaded, supply the same command you would if it were new.  If the SHA-256 hash of the package hasn't changed then the package will not be uploaded, but any other modifications will still take place.
+{{{
+simianadmin --upload --package foo.dmg --catalogs unstable,testing --manifests unstable,testing --install_types managed_updates --description "Foo Desc"
+}}}
+
+=== Upload new install to the unstable and testing tracks ===
+{{{
+simianadmin --upload --package bar.dmg --catalogs unstable,testing --manifests unstable,testing --install_types managed_installs --description "Bar Desc"
+}}}
+
+=== Upload package for use with Dynamic Manifests ===
+Notice below that the "--manifests" flag is omitted; this causes the package to be uploaded and available in the specified catalog(s), but not get advertised to any client manifests. The use case here would be to advertise the package to a single or subset of clients using Dynamic Manifests. 
+{{{
+simianadmin --upload --package foo2.dmg --catalogs unstable --install_types managed_installs --description "Foo Desc"
+}}}
+
+=== Delete a package from Simian ===
+{{{
+simianadmin --delete --package filename.dmg
+}}}

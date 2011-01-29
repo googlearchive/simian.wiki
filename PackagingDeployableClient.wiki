@@ -1,0 +1,22 @@
+#summary Package a client that is deployable to your Mac fleet.
+#labels Setup
+
+= Packaging a Deployable Client =
+
+ # Ensure your admin machine is setup, configured, and all tests are passing per the [AdminSetup AdminSetup documentation].
+ # Execute {{{make dmg}}} to create a DMG to deploy to your fleet.
+ # Note that this DMG includes both Simian and Munki for initial deployment convenience.  Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, etc.
+
+= Certificates =
+
+The Simian package generated above will create empty directories {{{/etc/simian/ssl/certs/}}} and {{{/etc/simian/ssl/private_key/}}}. 
+Simian admins must come up with their own mechanism for assigning and distributing certificates to client machines. 
+
+= Configuring Munki =
+
+This section is a work in progress, but the [http://code.google.com/p/munki Munki project page] is the best place to refer for now.
+
+ The Simian package generated above will set the full URL to your Simian Server in the {{{/Library/Preferences/ManagedInstalls.plist}}} SoftwareRepoURL property.
+    * You can change this with {{{defaults write /Library/Preferences/ManagedInstalls SoftwareRepoURL https://appid.appspot.com}}}
+
+To ensure the appropriate !LaunchAgents and !LaunchDeamons are running, a reboot is required after the initial Munki installation.

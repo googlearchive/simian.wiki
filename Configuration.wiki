@@ -1,0 +1,116 @@
+#summary Configuration documentation, including simian.cfg and other /etc/simian/ requirements.
+#labels Setup
+
+= Overview =
+
+The path {{{/etc/simian/}}} is used to store all Simian configurations. This directory must include the configuration file, {{{simian.cfg}}}, as well as several certificates.
+
+A path for editing a working copy of the configuration directory is created by the distribution at {{{PWD/etc/simian/}}}.
+
+{{{make install}}} creates {{{/etc/simian/}}} and copies the working configuration directory.
+
+= Certificates =
+
+The following certificates should exist in {{{/etc/simian/}}}:
+
+ * *ca_public_cert.pem*: the certificate for the CA of the server and client certificates.
+ * *server_public_cert.pem*: the public certificate, signed by the CA, for the server.
+ * *root_ca_cert_chain.pem* (optional): the root CA certificate chain to validate the server certificate. If not specified, {{{/usr/bin/security}}} is used to obtain the root CA certificates chain.  Depending on your security preferences, this default may suffice.
+ * *ssl/certs/UUID.pem*: public certificate (unique to each client)
+ * *ssl/private_keys/UUID.pem*: private key (unique to each client)
+
+Note: the certificates above are not used for the HTTPS transport itself.  These are used during the additional authentication steps that occur between the Simian client/server.  See the AuthDesign page for more information.
+
+= Configuration File =
+
+The centralized configuration file, {{{/etc/simian/simian.cfg}}}, is used by both the Simian clients (simianadmin and simianauth) and server. The clients read the file directly, while {{{make config}}} uses Python's !ConfigParser is used to auto-generate a settings module, {{{gae_bundle/settings.py}}}, for deployment to Google App Engine.
+
+== simian.cfg values == 
+ * *subdomain*: the subdomain to your app. i.e. "example" if your app is available at http://example.appspot.com
+ * *domain*: the domain your app is hosted on.  This is typically appspot.com, unless you're using Google App Engine for Business.
+ * *admins*: list of admin user email addresses; these must be valid Google Accounts.
+ * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
+ * *uuid_lookup_url*: URL of internal tool for host uuid lookup.
+ * *owner_lookup_url*: URL of internal tool for user lookup.
+ * *email_domain*: the domain of owner email addresses.
+ * *email_sender*: the email address of the sender of emails from the server; note: this email must be an admin of your application per [http://code.google.com/appengine/docs/python/mail/sendingmail.html App Engine Mail documentation]
+ * *email_reply_to*: the reply_to email address for outgoing emails.
+ * *welcome_email_subject*: the subject of the welcome email; must contain one and only one "%s" for hostname concatenation.
+ * *welcome_email_body*: multi-line welcome email body; after the first, lines must start with a space for !ConfigParser compatibility.
+
+Simian is designed to harvest necessary machine info from Puppet's "facter" command. The binary {{{simianfacter}}} wraps facter, so that if facter doesn't exist or lacks any of the below configurations the values are pulled from simian.cfg:
+
+ * *certname*: the certificate name in use by Puppet, used for Simian UUID.
+   * this setting is required, so there is no default.
+ * *primary_user*: the primary user of the machine.
+  * default: most common user from {{{ last -100 }}}
+ * *hostname*: the Mac machine name.
+  * default: value from Obj-C {{{ SystemConfiguration.SCDynamicStoreCopyComputerName }}}
+ * *configtrack*: the Puppet track/manifest the machine is on.
+  * default: empty
+ * *simiantrack*: the Simian track/manifest the machine is on.
+  * default: empty
+ * *site*: the site the machine is located in.
+  * default: empty
+ * *location*: the location the machine is located in.
+  * default: empty
+
+== simian.cfg example ==
+
+{{{
+[config]
+subdomain = example 
+domain = appspot.com
+
+##############################################################################
+# CLIENT SETTINGS
+##############################################################################
+
+# Path to directory of client certificates (client public cert and private key).
+# If you're using Puppet for configuration management, this can be set to:
+#   /etc/puppet/ssl/
+#
+# This directory should contain two subdirectories:
+# ./certs/<certname below or from facter>.pem
+# ./private_keys/<private key of cert above>.pem
+client_ssl_path = /etc/simian/ssl/
+
+# Variables to supplement Puppet's facter. 
+# Any variables not returned by facter will be populated from the values here.
+# For deployments lacking Puppet/facter, these will be used exhaustively.
+certname = 'foo-cert-name'
+primary_user = 'foouser'
+hostname = 'foohost'
+configtrack = 'stable'
+simiantrack = 'stable'
+site = 'MTV'
+location = US-MTV-FOO
+
+##############################################################################
+# SERVER SETTINGS
+##############################################################################
+
+# The full DN of the CA that Simian certificates are signed by. 
+required_issuer = CN=ca-server.example.com
+
+# Administrator settings
+admins = [fooadmin@example.com, fooadmin2@example.com]
+
+# Web interface settings
+# uuid/owner-uid will be appended to URL like http://url/<uuid or owner-uid>
+uuid_lookup_url = http://uuid_lookup_tool.example.com/
+owner_lookup_url = http://owner_lookup_tool.example.com/
+
+# Email settings
+email_domain = example.com
+email_sender = Simian Team <admin-user@example.com>
+email_reply_to = Simian Team <email-list@example.com>
+# Must contain a single "%s" for hostname.
+welcome_email_subject = New Mac Updates - please reboot %s
+# Multi-line body requires a space before each subsequent line.
+welcome_email_body = Greetings,
+ A new management application, Simian, has been installed on your computer.
+ Please reboot at your earliest convenience.
+
+ - Mac Admin Team
+}}}
