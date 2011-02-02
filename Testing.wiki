@@ -22,6 +22,6 @@ OK
 
 If any test fails and you haven't modified the code, you're likely missing a dependency. See [AdminSetup AdminSetup wiki] how to resolve dependencies.
 
-
+Note: for unknown reasons tests have shown to sometimes fail on the first execution after dependancies are all met.  Please try rerunning the tests a couple of times to ensure they really are broken.
 <br/><br/>
 This wiki is a work in progress; please check back.
