@@ -31,7 +31,9 @@ The centralized configuration file, {{{/etc/simian/simian.cfg}}}, is used by bot
  * *admins*: list of admin user email addresses; these must be valid Google Accounts.
  * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
  * *uuid_lookup_url*: URL of internal tool for host uuid lookup.
+     * For example, if you have an internal inventory tool for your machines, this link might be http://inventory/search?uuid="uuid will be placed here"
  * *owner_lookup_url*: URL of internal tool for user lookup.
+     * Much like uuid lookup, this might be http://companydirectory/search?user="owner username here"
  * *email_domain*: the domain of owner email addresses.
  * *email_sender*: the email address of the sender of emails from the server; note: this email must be an admin of your application per [http://code.google.com/appengine/docs/python/mail/sendingmail.html App Engine Mail documentation]
  * *email_reply_to*: the reply_to email address for outgoing emails.
