@@ -88,7 +88,7 @@ However, given that Simian is to be deployed on App Engine, all likely Simian do
 
  # Client creates a client nonce (Cn; 128-bit random number) using a cryptographically secure random generator. 
  # Client requests access to Simian via HTTPS and sends the client nonce (Cn) with it.
- # Client creates a server nonce (Sn; 128-bit random number) using a cryptographically secure random generator. 
+ # Server creates a server nonce (Sn; 128-bit random number) using a cryptographically secure random generator. 
  # Server concatenates the client and the server nonce and digitally signs it with its private key.
  # Server sends the signature, the client and the server nonce as a response to the initial request to the client.
  # Client verifies the client nonce and the signature with the known public key for the server.
