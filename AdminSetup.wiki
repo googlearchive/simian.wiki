@@ -1,5 +1,5 @@
+#summary Setup your admin machine for server deployment and management.
 #labels Setup
-  #summary Setup your admin machine for server deployment and management.
 
 = Introduction =
 
