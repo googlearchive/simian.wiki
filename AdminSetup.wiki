@@ -1,5 +1,5 @@
-#summary Setup your admin machine for server deployment and management.
 #labels Setup
+  #summary Setup your admin machine for server deployment and management.
 
 = Introduction =
 
@@ -45,7 +45,7 @@ Your build will not work until {{{make test}}} completes with all tests passing.
 = Obtain an App Engine instance =
 
  # Download and install the latest App Engine SDK: http://code.google.com/appengine/downloads.html
-  * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app.
+  * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app. If you skipped this and would like to later install the command-line utilities, you can click "!GoogleAppEngineLauncher" -> "Make Symlnks..." in the OS X menu bar.
  # Visit http://appengine.google.com and click *Create Application* to create a new application, taking note of the Application Identifier, appid, you chose.
   * It's highly recommended that you edit *Storage Options* and choose the *High Replication* Datastore option, as opposed to the default Master/Slave option.
   * It's also highly recommended that you restrict access to your Google Apps domain.
