@@ -1,5 +1,4 @@
 #summary Package a client that is deployable to your Mac fleet.
-#labels Setup
 
 = Packaging a Deployable Client =
 

@@ -1,5 +1,4 @@
 #summary Setup your admin machine for server deployment and management.
-#labels Setup
 
 = Introduction =
 
@@ -21,22 +20,26 @@ Simian has multiple third party package dependencies.  In general, setuptools sh
 The following package dependencies should be automatically resolved for you with setuptools:
   * setuptools >= 0.6c9
   * google-apputils
-  * !M2Crypto
-  * dateutil
+  * icalendar
+  * pyasn1
   * pyyaml
+  * python-dateutil
   * tlslite
+  * !M2Crypto
 
 = Build and Test =
 
-Once untarring Simian, run {{{make test}}} to build and run tests.  
+Once untarring Simian, run 
 
-Dependency problems will be shaken out in the beginning.  When all tests pass, your Python installation is OK.
+   {{{make test}}} 
+
+to build and run tests. Dependency problems will be shaken out in the beginning and should be automatically satisfied.  When all the tests pass, your Python installation is OK and you can proceed.
 
 If setuptools does not automatically resolve missing or outdated package dependencies, try installing or upgrading them by hand.  For example, to upgrade or install dateutil:
 
-  sudo easy_install -U python_dateutil
+  {{{sudo easy_install -U python_dateutil}}}
 
-If you have to manually install pyasn1 or tlslite, you must use the -Z option for gae_bundle symlinking compatibility: sudo easy_install -Z -U pyasn1
+If you have to manually install pyasn1 or tlslite, you must use the -Z option for gae_bundle symlinking compatibility: {{{sudo easy_install -Z -U pyasn1}}}
 
 If easy_install does not resolve all dependencies, manually download and install any missing packages.
 
@@ -47,19 +50,23 @@ Your build will not work until {{{make test}}} completes with all tests passing.
  # Download and install the latest App Engine SDK: http://code.google.com/appengine/downloads.html
   * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app. If you skipped this and would like to later install the command-line utilities, you can click "!GoogleAppEngineLauncher" -> "Make Symlnks..." in the OS X menu bar.
  # Visit http://appengine.google.com and click *Create Application* to create a new application, taking note of the Application Identifier, appid, you chose.
-  * It's highly recommended that you edit *Storage Options* and choose the *High Replication* Datastore option, as opposed to the default Master/Slave option.
-  * It's also highly recommended that you restrict access to your Google Apps domain.
+  * It's highly recommended that you restrict access to your Google Apps domain under *Authentication Options*.
+  * It's highly recommended that you keep the default of *High Replication* in *Storage Options*. For increased stability and uptime *do not* change this setting to the Master/Slave option.
 
 = Configuration and App Engine deployment =
 
- # Make configuration modifications to {{{PWD/etc/simian}}} per [Configuration] Wiki.
-  * This includes both editing {{{PWD/etc/simian/simian.cfg}}} as well as placing the required certifications in {{{PWD/etc/simian/}}}.
- # From the Simian root directory, run {{{make config}}}.
-  * This generates an App Engine-ready settings Python module ({{{PWD/gae_bundle/simian/settings.py}}} from {{{PWD/etc/simian/simian.cfg}}} settings.)
+ # Make configuration modifications in {{{PWD/etc/simian}}} per the [Configuration] Wiki.
+  * This includes editing {{{PWD/etc/simian/common.cfg}}} and {{{PWD/etc/simian/server.cfg}}} as well as placing the required certificates in {{{PWD/etc/simian/}}}.
+ # From the Simian root directory, run {{{make server_config}}}.
+  * This generates an App Engine-ready settings Python module ({{{PWD/gae_bundle/simian/settings.py}}}) using values from the {{{.cfg}}} files.
   * It also generates an App Engine appid and updates gae_bundle/app.yaml.
- # Run {{{appcfg.py update gae_bundle/}}} to deploy.
+ # Finally, to deploy to App Engine using Google App Engine Launcher or by running: {{{appcfg.py update gae_bundle/}}}
 
 == Setup Simian RSA Private Key and Public Cert ==
+
+It is critical that you populate your server with a RSA private key and its paired public cert for Simian to function.
+
+See the wiki section SimianAndCertificates for more information about certificates use and creation.
 
  # Load the App Engine Interactive Console for your newly deployed app: https://example.appspot.com/ahadmin/interactive
  # Copy and paste the following code into the Interactive Console (replacing the example code it contains at load time).
@@ -68,16 +75,18 @@ Your build will not work until {{{make test}}} completes with all tests passing.
 {{{
 from simian.mac import models
 
-PRIVATE_KEY = """-----BEGIN RSA PRIVATE KEY-----
+PRIVATE_CERT_PEM = """-----BEGIN RSA PRIVATE KEY-----
 :::insert your key here:::  -----END RSA PRIVATE KEY-----"""
 
-private_key = models.KeyValueCache(key_name='simian_private_key', text_value=PRIVATE_KEY)
-private_key.put()
+private_cert = models.KeyValueCache(key_name='server_private_cert.pem', text_value=PRIVATE_CERT_PEM)
+private_cert.put()
 }}}
 
 = Installing Simian Admin Tools =
 
-Once {{{make test}}} proves all tests pass successfully, install Simian on your admin Mac by running {{{sudo python setup.py install}}}.
+Once {{{make test}}} proves all tests pass successfully, install Simian on your admin Mac by running 
+
+    {{{sudo make install}}}
 
 = Packaging a Deployable Client =
 

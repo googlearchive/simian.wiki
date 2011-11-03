@@ -1,5 +1,4 @@
 #summary How to manipulate packages on the Simian server.
-#labels Administration
 
 = Overview =
 
@@ -7,16 +6,23 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
 
 = Command Line Interface =
 {{{
-    usage: simian [command] [command_options] ...
+    usage: simian [command] [command options] ...
+
+    commands:
 
     --upload
-        upload a software package to Simian.
+        upload a new (or update an existing) software package
     --download
-        download a software package from Simian.
+        download a software package
     --delete
-        delete a software package from Simian.
+        delete a software package
     --edit
-        edit a software package info currently on Simian.
+        edit an already uploaded software package
+    --list_packages
+        lists all packages of given --install_types and --catalogs.
+
+    options:
+
     --package [filename or package name]
         for upload, specify the location.
         for deletion and edit, specify the name.
@@ -25,20 +31,22 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
     --display_name [str display name]
         for upload, specify the human-readable display name of the upload.
     --edit_pkginfo
-        when uploading a package, run an editor on the generated package info
-        before submitting it to the Simian server.
-    --forced_install
-        when uploading a package, add "forced_install" bool to package info.
+        when uploading or editing a package, run an editor on the generated
+        package info before submitting it to the Simian server.
+    --[no]unattended_install
+        when uploading a package, add "unattended_install" bool to package info.
+    --[no]unattended_uninstall
+        when uploading a package, add "unattended_uninstall" bool to package
+        info.
     --catalogs [unstable,testing,stable]
         specify the catalog names to target; comma delimited string
     --manifests [unstable,testing,stable]
         specify the manifest names to target; comma delimited string
     --install_types [managed_installs,managed_updates,type3]
         specify the install types of upload; comma delimited string
-    --list_packages
-        lists all packages of given --install_types and --catalogs.
     --server [hostname(:port)]
         specify the Simian server location
+
     --debug
         output debugging information
 
@@ -55,20 +63,39 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
 
 === Upload update package to the unstable track ===
 {{{
-simianadmin --upload --package foo.dmg --catalogs unstable --manifests unstable --install_types managed_updates --description "Foo Desc"
+simianadmin --upload --package foo.dmg --catalogs unstable --manifests unstable --install_types managed_updates \
+  --description "Foo Desc"
 }}}
 
 === Set the update package to both the unstable and testing tracks ===
 
-To modify the tracks of a package you previously uploaded, supply the same command you would if it were new.  If the SHA-256 hash of the package hasn't changed then the package will not be uploaded, but any other modifications will still take place.
+To modify the tracks of a package you previously uploaded, use the "edit" command.
 {{{
-simianadmin --upload --package foo.dmg --catalogs unstable,testing --manifests unstable,testing --install_types managed_updates --description "Foo Desc"
+simianadmin --edit --package foo.dmg --catalogs unstable,testing --manifests unstable,testing
 }}}
 
-=== Upload new install to the unstable and testing tracks ===
+Alternatively, you can reuse the "upload" command, and if the SHA-256 hash of the package hasn't changed then the package will not be re-uploaded, but any other modifications will still take place.
+
+=== Upload new unattended install to the unstable and testing tracks ===
 {{{
-simianadmin --upload --package bar.dmg --catalogs unstable,testing --manifests unstable,testing --install_types managed_installs --description "Bar Desc"
+simianadmin --upload --package bar.dmg --catalogs unstable,testing --manifests unstable,testing \
+  --install_types managed_installs --description "Bar Desc" --unattended_install
 }}}
+
+For more on Unattended Installs, see the [http://code.google.com/p/munki/wiki/PkginfoFiles#Unattended_Installs_and_Uninstalls Munki Unattended Installs and Uninstalls documentation].
+
+=== Upload new force_install_after_date install to the unstable tracks ===
+{{{
+simianadmin --upload --package force_reboot_install.dmg --catalogs unstable --manifests unstable \
+  --install_types managed_installs --description "Bar Desc" --edit_pkginfo
+}}}
+and then add something like the following to your pkginfo:
+{{{
+<key>force_install_after_date</key>
+<date>2011-10-26T13:00:00Z</date>
+}}}
+
+For more on Forced Installs, see the [http://code.google.com/p/munki/wiki/PkginfoFiles#Force_Install_After_Date Munki Forced Installs documentation].
 
 === Upload package for use with Dynamic Manifests ===
 Notice below that the "--manifests" flag is omitted; this causes the package to be uploaded and available in the specified catalog(s), but not get advertised to any client manifests. The use case here would be to advertise the package to a single or subset of clients using Dynamic Manifests. 

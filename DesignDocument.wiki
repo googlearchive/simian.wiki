@@ -1,5 +1,4 @@
 #summary Simian design documentation.
-#labels Design
 
 = Objective =
 

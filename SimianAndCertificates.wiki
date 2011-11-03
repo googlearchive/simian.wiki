@@ -1,0 +1,94 @@
+#summary Simian and Certificates
+
+= Overview =
+
+TL;DR Simian uses 2 layers of certificate exchange, both SSL and custom, to make certain authentication of client and server.
+
+Simian makes use of X509 certificates signed by a common CA as part of its own authentication process during client connection. This exchange occurs in addition to the certificate exchange that occurs as part of SSL layer initialization.
+
+In a conventional scenario https clients and servers make use of certificate validation at the SSL layer to authenticate each other. However in standard configuration the Google frontend servers which redirect to the AppEngine backend do not make client SSL information fully available. Therefore your Simian server instance cannot verify the identity of the client purely via the SSL layer transactions.
+
+Similarly, because your Simian server will offer a wildcard `*`.appspot.com SSL certificate shared by all appspot domains, just having the Simian client trust the server based on this certificate would not be sufficient to prevent certain types of man in the middle attacks to occur. 
+
+Therefore once the SSL layer is established, Simian additionally exchanges a second set of messages with signatures and certificates to allow both the Simian client and Simian server instance to fully verify their exact identities. The SSL layer is still used to provide end to end encryption/MITM prevention.
+
+= Considerations =
+
+TL;DR Can you reuse a CA that you already have at your org?
+
+In some organizations you may already have a certificate authority which can generate public/private key pairs for you. For example, if you are using Puppet, you probably already have keys on each client machine. In this case you should likely reuse this infrastructure and obtain the following:
+
+  * public cert of your CA
+  * a new public cert/private key pair for Simian server
+  * public cert/private key pair for EACH client machine
+
+Keep in mind the client and server certificates should all be signed by the same CA.
+
+= Creating a basic CA from scratch =
+
+If you don't have any CA infrastructure at all, you will need to create it yourself. There may be open or closed source tools which automate this process for you at a higher level. For example, Apple Keychain Access provides CA tools which may simplify these steps.
+
+However for the purposes of demonstration we will use the base OpenSSL command line tools.
+
+Note that Simian will only read PEM file formats, so be sure to output keys and certificates in this format whichever tools you use.
+
+== Creating the CA directory ==
+
+First you must create your CA working directory. Note that the OpenSSL man pages will provide much more exhaustive information about how to supply default values for prompts which may help you automate this process. Here we will attempt to give you commands to get you started.
+
+First create a directory structure for your CA:
+
+{{{
+mkdir -p CA/private CA/newcerts CA/crl
+cd CA
+cp /System/Library/OpenSSL/openssl.cnf .
+touch index.txt
+echo 00000001 > serial
+}}}
+
+Edit {{{openssl.cnf}}} and change the value for "dir" to the current directory.
+
+Now, create the CA key with a strong password:
+
+{{{
+openssl req -config openssl.cnf -new -sha1 -x509 -days 3650 -extensions v3_ca -keyout private/ca.key -out newcerts/ca.pem
+}}}
+
+You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. Be sure to define a common name for your CA.
+
+Be sure to take note of what the final issuer value is since you will need to configure Simian with it. For example:
+
+{{{
+openssl x509 -in newcerts/ca.pem -issuer -noout
+}}}
+
+The output should be something like:
+
+   {{{issuer= /C=AU/ST=Some-State/O=Internet Widgits Pty Ltd}}}
+
+Note that this output format differs from how Simian renders DNs, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
+
+Guard your {{{ca.key}}} as secret, but make {{{ca.pem}}} part of your Simian configuration.
+
+== Creating server and client identities  ==
+
+Now that you have created your CA you can start creating certificates signed by it. Firstly create the server key and certificate pair.
+
+This creates the private key and a request for a certificate from your CA:
+
+{{{
+openssl req -config openssl.cnf -sha1 -new -nodes -out server.csr -keyout private/server.key
+}}}
+
+Now, sign your server certificate with the CA identity:
+
+{{{
+openssl ca -config openssl.cnf -in server.csr \
+-md sha1 -days 3650 \
+-cert newcerts/ca.pem -keyfile private/ca.key \
+-policy policy_anything -out newcerts/server.pem
+}}}
+
+Now you have {{{newcerts/server.pem}}} and {{{private/server.key}}} for your server.
+
+These steps can be repeated for each client with alternative names for the cert and keyfiles. You will probably want to script this or supply default values in {{{openssl.cnf}}} to ease the administrative burden of replicating these tasks. The individual public cert and private key for each of your clients will need to be distributed to them.
