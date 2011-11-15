@@ -20,6 +20,9 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
         edit an already uploaded software package
     --list_packages
         lists all packages of given --install_types and --catalogs.
+    --print
+        print information about a software package. currently just
+        prints the pkginfo XML.
 
     options:
 
@@ -33,6 +36,9 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
     --edit_pkginfo
         when uploading or editing a package, run an editor on the generated
         package info before submitting it to the Simian server.
+    --template_pkginfo [plist filename]
+        when uploading or editing a package, overwrite allowable values from
+        this incoming template plist into the pkginfo.
     --[no]unattended_install
         when uploading a package, add "unattended_install" bool to package info.
     --[no]unattended_uninstall
@@ -42,6 +48,8 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
         specify the catalog names to target; comma delimited string
     --manifests [unstable,testing,stable]
         specify the manifest names to target; comma delimited string
+        if you supply the string "none" as a value to this option then
+        the manifests value will be an empty list, i.e. NO manifests.
     --install_types [managed_installs,managed_updates,type3]
         specify the install types of upload; comma delimited string
     --server [hostname(:port)]
