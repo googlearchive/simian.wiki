@@ -68,7 +68,9 @@ server_public_cert_pem =
  * *welcome_email_body*: multi-line welcome email body; after the first, lines must start with a space for !ConfigParser compatibility.
 === Optional ===
  * *admins*: list of admin user email addresses; these must be valid Google Accounts.
- * *support_staff*: list of support staff email addresses to give limited admin access; these must be valid Google Accounts.
+ * *security_users*: list of security user email addresses to give limited admin access; these must be valid Google Accounts.
+ * *support_users*: list of support user email addresses to give limited admin access; these must be valid Google Accounts.
+ * *security_users_manifest_mod_pkgs*: list of Munki pkginfo names to allow security_users to inject into manifests.
  * *email_admin_list*: single email address list/group to email for administrative alerts and notifications.
  * *api_info_key*: secret key to use for the Info API URL handler, which does not require Google Account authentication. 
 
@@ -96,14 +98,20 @@ welcome_email_body = Greetings,
 
 [server_extconfig]
 
-# Administrator email group.
+# String email group to send admin notifications to.
 email_admin_list = 'foogroup@example.com'
 
-# Administrator settings
+# List of email addresses that should have Admin access to the server. 
 admins = [fooadmin@example.com, fooadmin2@example.com]
 
-# Support staff settings can be changed on the fly
-support_staff = [ops1@example.com, ops2@example.com]
+# List of email addressess that should have security user access to the server.
+security_users = [sec1@example.com, sec2@example.com]
+
+# List of email addressess that should have support user access to the server.
+support_users = [ops1@example.com, ops2@example.com]
+
+# List of Munki pkginfo names that security users can inject into manifests.
+security_users_manifest_mod_pkgs = [FooMunkiPkginfoName]
 
 # Secret key for /api/info requests; if unset, this URL blocks all traffic.
 api_info_key =
