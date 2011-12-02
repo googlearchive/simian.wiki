@@ -18,11 +18,11 @@ Simian ships with a command line tool, {{{simianadmin}}}, allowing administrator
         delete a software package
     --edit
         edit an already uploaded software package
-    --list_packages
-        lists all packages of given --install_types and --catalogs.
-    --print
-        print information about a software package. currently just
-        prints the pkginfo XML.
+    --print_package_metdata
+        prints all package metadata of given --install_types and --catalogs, or
+        of a given --package filename.
+    --print_pkginfo
+        print pkginfo for a software package.
 
     options:
 
