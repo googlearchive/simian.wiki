@@ -34,6 +34,3 @@ WARNING:root:Model.delete(fookeyname) failed: . this entity is now probably empt
 ..
 
 }}}
-
-<br/><br/>
-This wiki is a work in progress; please check back.
