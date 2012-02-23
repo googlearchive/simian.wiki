@@ -2,6 +2,8 @@
 
 = Introduction =
 
+*NOTE: We are aware that tlslite 0.3.8 is no longer available. This breaks the Simian build in various ways. This issue is being tracked in issue 6 and 7. We hope to have a fix ASAP.*
+
 Building Simian requires python >=2.5, setuptools, and other third-party packages.
 
 = Download Simian and manual dependencies =
@@ -24,7 +26,7 @@ The following package dependencies should be automatically resolved for you with
   * pyasn1
   * pyyaml
   * python-dateutil
-  * tlslite
+  * tlslite 0.3.8
   * !M2Crypto
 
 = Build and Test =
