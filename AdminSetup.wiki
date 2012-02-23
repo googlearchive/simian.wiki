@@ -2,7 +2,9 @@
 
 = Introduction =
 
-*NOTE: We are aware that [https://github.com/trevp/tlslite tlslite] 0.3.8 is no longer available. This breaks the Simian build in various ways. This issue is being tracked in Issue 6 and Issue 7. We hope to have a fix ASAP.*
+*NOTE: We are aware that [https://github.com/trevp/tlslite tlslite] 0.3.8 is no longer available. This breaks the Simian build in various ways. This issue is being tracked in Issue 6 and Issue 7. Please feel free to join into discussion on those issues.*
+
+*In the meantime you may try downloading tlslite 0.3.8 from this old git change [https://github.com/trevp/tlslite/zipball/288ffb2b7ea468ab524107d9a0bec3903187c04d tlslite0.3.8] and supply this dependency manually. We will be testing this solution ASAP.*
 
 Building Simian requires python >=2.5, setuptools, and other third-party packages.
 
