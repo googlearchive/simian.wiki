@@ -2,10 +2,6 @@
 
 = Introduction =
 
-*NOTE* Because tlslite 0.3.8 was momentarily unsupported by the maintainer we have a patch [http://simian.googlecode.com/files/tlslite_38_dep_v2.diff tlslite_38_dep_v2.diff] available to force tlslite 0.3.8. Without this patch you will encounter massive test & build problems with Simian 1.5.2.
-
-We are about to release Simian 2.0 and will formally fix this and other issues in that release.
-
 Building Simian requires python >=2.5, setuptools, and other third-party packages.
 
 = Download Simian and manual dependencies =
@@ -33,7 +29,20 @@ The following package dependencies should be automatically resolved for you with
 
 = Build and Test =
 
-Once untarring Simian, run 
+*NOTE* Because tlslite 0.3.8 was momentarily unsupported by the maintainer we have a patch [http://simian.googlecode.com/files/tlslite_38_dep_v2.diff tlslite_38_dep_v2.diff] available to force tlslite 0.3.8. Without this patch you will encounter massive test & build problems with Simian 1.5.2.
+
+We are about to release Simian 2.0 and will formally fix this and other issues in that release.
+
+Apply the patch before continuing with testing & building. The patch is relative to the directory that you untarred simian-1.5.2 into. e.g.
+
+   {{{cd simian-1.5.2/.. ; }}}
+
+Patch:
+
+  {{{patch -p1 < tlslite_38_dep_v2.diff}}}
+
+
+Once untarring and patching Simian, run 
 
    {{{make test}}} 
 
