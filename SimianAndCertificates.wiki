@@ -84,9 +84,9 @@ Now, sign your server certificate with the CA identity:
 
 {{{
 openssl ca -config openssl.cnf -in server.csr \
--md sha1 -days 3650 \
+-md sha1 -days 3650 -notext \
 -cert newcerts/ca.pem -keyfile private/ca.key \
--policy policy_anything -out newcerts/server.pem
+-policy policy_anything -out newcerts/server.pem 
 }}}
 
 Now you have {{{newcerts/server.pem}}} and {{{private/server.key}}} for your server.
