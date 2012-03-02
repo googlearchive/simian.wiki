@@ -48,9 +48,9 @@ Once untarring and patching Simian, run
 
 to build and run tests. Dependency problems will be shaken out in the beginning and should be automatically satisfied.  When all the tests pass, your Python installation is OK and you can proceed.
 
-If setuptools does not automatically resolve missing or outdated package dependencies, try installing or upgrading them by hand.  For example, to upgrade or install dateutil:
+If setuptools does not automatically resolve missing or outdated package dependencies, try installing or upgrading them by hand.  For example, to upgrade or install dateutil, which sometimes will not be upgraded automatically by setuptools, type:
 
-  {{{sudo easy_install -U python_dateutil}}}
+  {{{sudo easy_install -U 'python_dateutil>=1.4'}}}
 
 If you have to manually install pyasn1 or tlslite, you must use the -Z option for gae_bundle symlinking compatibility: {{{sudo easy_install -Z -U pyasn1}}}
 
