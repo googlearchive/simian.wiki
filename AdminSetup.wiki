@@ -23,8 +23,8 @@ The following package dependencies should be automatically resolved for you with
   * icalendar
   * pyasn1
   * pyyaml
-  * python-dateutil
-  * tlslite 0.3.8
+  * python-dateutil >= 1.4
+  * tlslite == 0.3.8
   * !M2Crypto
 
 = Build and Test =
