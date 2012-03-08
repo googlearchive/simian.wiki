@@ -37,7 +37,7 @@ The following package dependencies should be automatically resolved for you with
   * icalendar
   * pyasn1
   * pyyaml
-  * python-dateutil >= 1.4
+  * python-dateutil >= 1.4,<2
   * tlslite == 0.3.8
   * !M2Crypto
 
