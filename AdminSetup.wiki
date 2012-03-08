@@ -25,7 +25,7 @@ The full version is available here:
 
  * http://developer.apple.com/tools/xcode/ (manual download, if you can't use the !AppStore)
 
-All that is *required* to build Simian are the command line tools, though, and Apple now offers a single, small package as a separate download: [https://developer.apple.com/downloads/index.action Command Line Tools for Xcode] (free Apple developer account needed.)
+Depending your Xcode version, you may also need to manually download and install Command Line Lools and Auxiliary Tools (for PackageMaker) from the [https://developer.apple.com/downloads/index.action Apple Developer Tools] site (free Apple developer account needed.)
 
 = Dependencies =
 
