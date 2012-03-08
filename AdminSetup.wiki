@@ -4,14 +4,28 @@
 
 Building Simian requires python >=2.5, setuptools, and other third-party packages.
 
-= Download Simian and manual dependencies =
- 
+= Download Simian =
+
+Estimated Time: *1 minute*
+
 Simian is available for download in two different forms:
  * Packaged tar: http://code.google.com/p/simian/downloads/list
  * svn trunk checkout: https://code.google.com/p/simian/source/checkout
 
-XCode, a free download from Apple, is required to build Simian:
- * http://developer.apple.com/tools/xcode/
+= Download and Install XCode =
+
+Estimated Time: *10-60 minutes*
+
+Xcode, a free download from Apple, is required to build Cauliflower Vest:
+
+ * If you have the full Xcode package, as of v4.3, you need to manually install the command line tools ([https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode->Preferences->Downloads]).
+
+The full version is available here:
+ * http://itunes.apple.com/us/app/xcode/id497799835?mt=12 (!AppStore Link)
+
+ * http://developer.apple.com/tools/xcode/ (manual download, if you can't use the !AppStore)
+
+All that is *required* to build Simian are the command line tools, though, and Apple now offers a single, small package as a separate download: [https://developer.apple.com/downloads/index.action Command Line Tools for Xcode] (free Apple developer account needed.)
 
 = Dependencies =
 
