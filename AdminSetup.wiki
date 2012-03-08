@@ -16,7 +16,7 @@ Simian is available for download in two different forms:
 
 Estimated Time: *10-60 minutes*
 
-Xcode, a free download from Apple, is required to build Cauliflower Vest:
+Xcode, a free download from Apple, is required to build Simian:
 
  * If you have the full Xcode package, as of v4.3, you need to manually install the command line tools ([https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode->Preferences->Downloads]).
 
