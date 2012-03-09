@@ -22,6 +22,10 @@ Optionally, use Manifest Modifications to push the package to a set of Users, Ho
 
  <img src="http://simian.googlecode.com/svn/wiki/img/manifest_modifications.png"/>
 
+All Package changes are logged, and pkginfo plist diffs make it very easy to see what changed.
+
+ <img src="http://simian.googlecode.com/svn-history/r67/wiki/img/package_log.png"/>
+
 = Host Report =
 
 Admins can get an in-depth view of a single host in their fleet, containing plenty of relevant metadata about the machine, the Munki client, etc.
