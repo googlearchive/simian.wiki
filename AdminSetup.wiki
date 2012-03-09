@@ -18,14 +18,14 @@ Estimated Time: *10-60 minutes*
 
 Xcode, a free download from Apple, is required to build Simian:
 
- * If you have the full Xcode package, as of v4.3, you need to manually install the command line tools ([https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode->Preferences->Downloads]).
+ * !AppStore: http://itunes.apple.com/us/app/xcode/id497799835?mt=12
+ * Manual Download: http://developer.apple.com/tools/xcode/
 
-The full version is available here:
- * http://itunes.apple.com/us/app/xcode/id497799835?mt=12 (!AppStore Link)
+Starting with 4.3 Apple has removed the Command Line Tools and PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
+ * https://developer.apple.com/downloads/index.action
 
- * http://developer.apple.com/tools/xcode/ (manual download, if you can't use the !AppStore)
+Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
-Depending your Xcode version, you may also need to manually download and install Command Line Lools and Auxiliary Tools (for !PackageMaker) from the [https://developer.apple.com/downloads/index.action Apple Developer Tools] site (free Apple developer account needed.)
 
 = Dependencies =
 
