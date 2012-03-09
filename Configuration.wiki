@@ -2,7 +2,7 @@
 
 = Overview =
 
-The path {{{/etc/simian/}}} is used to store all Simian configurations. This directory must include the configuration file, {{{simian.cfg}}}, as well as several certificates.
+The path {{{/etc/simian/ssl/}}} is used to store all Simian configurations. This directory must include the configuration file, {{{simian.cfg}}}, as well as several certificates.
 
 A path for editing a working copy of the configuration directory is created by the distribution at {{{PWD/etc/simian/}}}.
 
@@ -12,9 +12,9 @@ A path for editing a working copy of the configuration directory is created by t
 
 The following certificates should exist in {{{/etc/simian/}}}:
 
- * *ca_public_cert.pem*: the certificate for the CA of the server and client certificates.
- * *server_public_cert.pem*: the public certificate, signed by the CA, for the server.
- * *root_ca_cert_chain.pem* (optional): the root CA certificate chain to validate the server certificate. If not specified, {{{/usr/bin/security}}} is used to obtain the root CA certificates chain.  Depending on your security preferences, this default may suffice.
+ * *ssl/ca_public_cert.pem*: the certificate for the CA of the server and client certificates.
+ * *ssl/server_public_cert.pem*: the public certificate, signed by the CA, for the server.
+ * *ssl/root_ca_cert_chain.pem* (optional): the root CA certificate chain to validate the server certificate. If not specified, {{{/usr/bin/security}}} is used to obtain the root CA certificates chain.  Depending on your security preferences, this default may suffice.
  * *ssl/certs/UUID.pem*: public certificate (unique to each client)
  * *ssl/private_keys/UUID.pem*: private key (unique to each client)
 
