@@ -18,7 +18,7 @@ The following certificates should exist in {{{/etc/simian/}}}:
  * *ssl/certs/UUID.pem*: public certificate (unique to each client)
  * *ssl/private_keys/UUID.pem*: private key (unique to each client)
 
-Note: the certificates above are not used for the HTTPS transport itself.  These are used during the additional authentication steps that occur between the Simian client/server.  See  DesignDocument#Custom_Authentication for more information.
+Note: the certificates above are not used for the HTTPS transport itself.  These are used during the additional authentication steps that occur between the Simian client/server.  See the "Custom_Authentication" section of DesignDocument for more information.
 
 = Configuration Files =
 
