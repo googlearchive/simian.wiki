@@ -28,6 +28,8 @@ Alternatively, the Command Line Tools may be installed within Xcode via  [https:
 
 = Build and Test =
 
+Estimated Time: *1-5 minutes*
+
 Once untarring Simian, run 
 
    {{{make test}}} 
@@ -38,6 +40,8 @@ Your build will not work until {{{make test}}} completes with all tests passing.
 
 = Obtain an App Engine instance =
 
+Estimated Time: 3-5 minutes
+
  # Download and install the latest App Engine SDK: http://code.google.com/appengine/downloads.html
   * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app. If you skipped this and would like to later install the command-line utilities, you can click "!GoogleAppEngineLauncher" -> "Make Symlnks..." in the OS X menu bar.
  # Visit http://appengine.google.com and click *Create Application* to create a new application, taking note of the Application Identifier, appid, you chose.
@@ -45,6 +49,8 @@ Your build will not work until {{{make test}}} completes with all tests passing.
   * It's highly recommended that you keep the default of *High Replication* in *Storage Options*. For increased stability and uptime *do not* change this setting to the Master/Slave option.
 
 = Configuration and App Engine deployment =
+
+Estimated Time: *5 minutes*
 
  # Make configuration modifications in {{{PWD/etc/simian}}} per the [Configuration] Wiki.
   * This includes editing {{{PWD/etc/simian/common.cfg}}} and {{{PWD/etc/simian/server.cfg}}} as well as placing the required certificates in {{{PWD/etc/simian/}}}.
