@@ -12,7 +12,7 @@ Simian is available for download in two different forms:
  * Packaged tar: http://code.google.com/p/simian/downloads/list
  * svn trunk checkout: https://code.google.com/p/simian/source/checkout
 
-= Download and Install XCode =
+= Download and Install XCode and PackageMaker =
 
 Estimated Time: *10-60 minutes*
 
