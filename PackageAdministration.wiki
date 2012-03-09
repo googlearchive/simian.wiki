@@ -1,5 +1,9 @@
 #summary How to manipulate packages on the Simian server.
 
+= <font color="red">Deprecation Warning</font> =
+
+<font color="red">*NOTE:*</font> the Command Line Interface is deprecated with Simian 2.0, which will be released very, very soon.  All functionality previously provided by this tool has been built directly into the web UI.
+
 = Overview =
 
 Simian ships with a command line tool, {{{simianadmin}}}, allowing administrators to manipulate packages on the Simian server.  
