@@ -26,7 +26,6 @@ Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker fro
 
 Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
-
 = Dependencies =
 
 Simian has multiple third party package dependencies.  In general, setuptools should resolve and download them for you.  
