@@ -34,9 +34,11 @@ Once untarring Simian, run
 
    {{{make test}}} 
 
-to build and run tests. Dependency problems will be shaken out in the beginning and should be automatically satisfied.  When all the tests pass, your Python installation is OK and you can proceed.
+to build and run tests. Dependency problems will be shaken out in the beginning and should be automatically satisfied.  
 
-Your build will not work until {{{make test}}} completes with all tests passing.  For more on testing, please see the [Testing Testing wiki].
+Your build is unlikely to work until {{{make test}}} completes with all tests passing.  When all the tests pass, your Python installation is OK and you can proceed.
+
+For more on testing, please see the [Testing Testing wiki].
 
 = Obtain an App Engine instance =
 
