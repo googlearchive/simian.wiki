@@ -26,48 +26,13 @@ Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker fro
 
 Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
-= Dependencies =
-
-Simian has multiple third party package dependencies.  In general, setuptools should resolve and download them for you.  
-
-The following package dependencies should be automatically resolved for you with setuptools:
-  * setuptools >= 0.6c9
-  * google-apputils
-  * icalendar
-  * pyasn1
-  * pyyaml
-  * python-dateutil >= 1.4,<2
-  * tlslite == 0.3.8
-  * !M2Crypto
-
 = Build and Test =
 
-*NOTE* Because tlslite 0.3.8 was momentarily unsupported by the maintainer we have a patch [http://simian.googlecode.com/files/tlslite_38_dep_v2.diff tlslite_38_dep_v2.diff] available to force tlslite 0.3.8. Without this patch you will encounter massive test & build problems with Simian 1.5.2.
-
-We are about to release Simian 2.0 and will formally fix this and other issues in that release.
-
-Apply the patch before continuing with testing & building. The patch is relative to the directory that you untarred simian-1.5.2 into. e.g.
-
-   {{{cd simian-1.5.2/.. ; }}}
-
-Patch:
-
-  {{{patch -p1 < tlslite_38_dep_v2.diff}}}
-
-
-Once untarring and patching Simian, run 
+Once untarring Simian, run 
 
    {{{make test}}} 
 
 to build and run tests. Dependency problems will be shaken out in the beginning and should be automatically satisfied.  When all the tests pass, your Python installation is OK and you can proceed.
-
-If setuptools does not automatically resolve missing or outdated package dependencies, try installing or upgrading them by hand.  For example, to upgrade or install dateutil, which sometimes will not be upgraded automatically by setuptools, type:
-
-  {{{sudo easy_install -U 'python_dateutil>=1.4'}}}
-
-If you have to manually install pyasn1 or tlslite, you must use the -Z option for gae_bundle symlinking compatibility: {{{sudo easy_install -Z -U pyasn1}}}
-
-If easy_install does not resolve all dependencies, manually download and install any missing packages.
 
 Your build will not work until {{{make test}}} completes with all tests passing.  For more on testing, please see the [Testing Testing wiki].
 
