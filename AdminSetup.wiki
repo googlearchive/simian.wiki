@@ -40,7 +40,7 @@ Your build will not work until {{{make test}}} completes with all tests passing.
 
 = Obtain an App Engine instance =
 
-Estimated Time: 3-5 minutes
+Estimated Time: *3-5 minutes*
 
  # Download and install the latest App Engine SDK: http://code.google.com/appengine/downloads.html
   * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app. If you skipped this and would like to later install the command-line utilities, you can click "!GoogleAppEngineLauncher" -> "Make Symlnks..." in the OS X menu bar.
@@ -61,6 +61,8 @@ Estimated Time: *5 minutes*
 
 == Setup Simian RSA Private Key and Public Cert ==
 
+Estimated Time: *10-60 minutes*
+
 It is critical that you populate your server with a RSA private key and its paired public cert for Simian to function.
 
 See the wiki section SimianAndCertificates for more information about certificates use and creation.
@@ -80,5 +82,7 @@ private_cert.put()
 }}}
 
 = Packaging a Deployable Client =
+
+Estimated Time: *5 minutes*
 
 If you've completed the above, you're ready to package a client for deployment.  Please see [PackagingDeployableClient] for more information.
