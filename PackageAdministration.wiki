@@ -2,7 +2,7 @@
 
 = <font color="red">Deprecation Warning</font> =
 
-<font color="red">*NOTE:*</font> the Command Line Interface is deprecated with Simian 2.0, which will be released very, very soon.  All functionality previously provided by this tool has been built directly into the web UI. Starting with Simian 2.0, the {{{simianadmin}}} CLI tool may fail to operate partially or fully at any point.
+<font color="red">*NOTE:*</font> the Command Line Interface is deprecated with Simian 2.0, which is currently available as a Release Candidate.  All functionality previously provided by this tool has been built directly into the web UI. Starting with Simian 2.0, the {{{simianadmin}}} CLI tool may fail to operate partially or fully at any point.
 
 = Overview =
 
