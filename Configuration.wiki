@@ -62,11 +62,12 @@ server_public_cert_pem =
  * *email_reply_to*: the reply_to email address for outgoing emails.
  * *welcome_email_subject*: the subject of the welcome email; must contain one and only one "%s" for hostname concatenation.
  * *welcome_email_body*: multi-line welcome email body; after the first, lines must start with a space for !ConfigParser compatibility.
+
 === Optional ===
- * *uuid_lookup_url*: URL of internal tool for host uuid lookup.
-     * For example, if you have an internal inventory tool for your machines, this link might be http://inventory/search?uuid="uuid will be placed here"
- * *owner_lookup_url*: URL of internal tool for user lookup.
-     * Much like uuid lookup, this might be http://companydirectory/search?user="owner username here"
+ * *uuid_lookup_url*: URL of your own internal tool for host uuid lookup.
+     * For example, if you have an internal inventory tool for your machines, this link might be http://inventory/search?uuid=uuid_will_be_placed_here"
+ * *owner_lookup_url*: URL of your own internal tool for user lookup.
+     * Much like uuid lookup, this might be http://companydirectory/search?user=owner_username_will_be_placed_here
  * *admins*: list of admin user email addresses; these must be valid Google Accounts.
  * *security_users*: list of security user email addresses to give limited admin access; these must be valid Google Accounts.
  * *support_users*: list of support user email addresses to give limited admin access; these must be valid Google Accounts.
