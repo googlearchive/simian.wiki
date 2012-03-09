@@ -73,12 +73,6 @@ private_cert = models.KeyValueCache(key_name='server_private_cert.pem', text_val
 private_cert.put()
 }}}
 
-= Installing Simian Admin Tools =
-
-Once {{{make test}}} proves all tests pass successfully, install Simian on your admin Mac by running 
-
-    {{{sudo make install}}}
-
 = Packaging a Deployable Client =
 
 If you've completed the above, you're ready to package a client for deployment.  Please see [PackagingDeployableClient] for more information.
