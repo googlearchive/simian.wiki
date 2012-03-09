@@ -16,12 +16,12 @@ Simian is available for download in two different forms:
 
 Estimated Time: *10-60 minutes*
 
-Xcode, a free download from Apple, is required to build Simian:
+Xcode, a free download from Apple, is required to build Simian. Simian has been tested with v4.1, v4.2, and v4.3, the latest of which is available here:
 
  * !AppStore: http://itunes.apple.com/us/app/xcode/id497799835?mt=12
  * Manual Download: http://developer.apple.com/tools/xcode/
 
-Starting with 4.3 Apple has removed the Command Line Tools and PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
+Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
  * https://developer.apple.com/downloads/index.action
 
 Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
