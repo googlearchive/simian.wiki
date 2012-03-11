@@ -2,7 +2,9 @@
 
 = Introduction =
 
-Building Simian requires python >=2.5, setuptools, and other third-party packages.
+Building Simian requires python2.5, setuptools, and other third-party packages.
+
+<wiki:toc max_depth="1" />
 
 = Download Simian =
 
