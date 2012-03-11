@@ -1,5 +1,7 @@
 #summary Simian features at a glance.
 
+<wiki:toc max_depth="1" />
+
 = Web-based Package Management =
 
 Admins can see what catalogs and manifest packages are in with a glance, quickly view pkginfo plists, download package DMGs, etc.
