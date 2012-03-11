@@ -68,7 +68,7 @@ The output should be something like:
 
 Note that this output format differs from how Simian renders DNs, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
 
-Guard your {{{ca.key}}} as secret, but make {{{ca.pem}}} part of your Simian configuration, as  {{{ ca_public_cert.pem }}}
+Guard your {{{ca.key}}} as secret, but make {{{ca.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
 
 == Creating server and client identities  ==
 
