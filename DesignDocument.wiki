@@ -1,5 +1,7 @@
 #summary Simian design documentation.
 
+<wiki:toc max_depth="2" />
+
 = Objective =
 
 The aim of Simian is to simplify management of third-party software on an enterprise Mac fleet.
