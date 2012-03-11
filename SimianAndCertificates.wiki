@@ -91,4 +91,4 @@ openssl ca -config openssl.cnf -in server.csr \
 
 Now you have {{{newcerts/server.pem}}} and {{{private/server.key}}} for your server.
 
-These steps can be repeated for each client with alternative names for the cert and keyfiles. You will probably want to script this or supply default values in {{{openssl.cnf}}} to ease the administrative burden of replicating these tasks. The individual public cert and private key for each of your clients will need to be distributed to them. For clients, these become {{{ etc/simian/certs/your_uuid_here.pem }}} and {{{ etc/simian/ssl/private_keys/your_uuid_here.pem }}} respectively.
+These steps can be repeated for each client with alternative names for the cert and keyfiles. You will probably want to script this or supply default values in {{{openssl.cnf}}} to ease the administrative burden of replicating these tasks. The individual public cert and private key for each of your clients will need to be distributed to them. For clients, these become {{{ etc/simian/certs/unique_client_uuid_here.pem }}} and {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} respectively.
