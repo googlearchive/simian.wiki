@@ -80,11 +80,10 @@ See the wiki section SimianAndCertificates for more information about certificat
 from simian.mac import models
 
 PEM_NAME = 'server_private_cert.pem'
-PEM = """
------BEGIN RSA PRIVATE KEY-----
+PEM = """-----BEGIN RSA PRIVATE KEY-----
 :::insert your key here:::
 -----END RSA PRIVATE KEY-----
-""".strip()
+"""
 
 models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
@@ -96,11 +95,10 @@ Repeat the above with {{{server_public_cert.pem}}}:
 from simian.mac import models
 
 PEM_NAME = 'server_public_cert.pem'
-PEM = """
------BEGIN CERTIFICATE-----
+PEM = """-----BEGIN CERTIFICATE-----
 :::insert your cert here:::
 -----END CERTIFICATE-----
-""".strip()
+"""
 
 models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
@@ -112,11 +110,10 @@ And {{{ca_public_cert.pem}}}:
 from simian.mac import models
 
 PEM_NAME = 'ca_public_cert.pem'
-PEM = """
------BEGIN CERTIFICATE-----
+PEM = """-----BEGIN CERTIFICATE-----
 :::insert your cert here:::
 -----END CERTIFICATE-----
-""".strip()
+"""
 
 models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
