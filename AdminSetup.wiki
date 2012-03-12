@@ -75,40 +75,42 @@ See the wiki section SimianAndCertificates for more information about certificat
  # Copy and paste the following code into the Interactive Console (replacing the example code it contains at load time).
  # Replace ":::insert your x here:::" with your key/cert in appropriately.
  # Click "Run Program"
+
 {{{
 from simian.mac import models
 
-PRIVATE_CERT_PEM = """-----BEGIN RSA PRIVATE KEY-----
+PEM_NAME = 'server_private_cert.pem'
+PEM = """-----BEGIN RSA PRIVATE KEY-----
 :::insert your key here:::  -----END RSA PRIVATE KEY-----"""
 
-private_cert = models.KeyValueCache(key_name='server_private_cert.pem', text_value=PRIVATE_CERT_PEM)
-private_cert.put()
+models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+print "Success!"
 }}}
 
-Repeat the above with {{{ server_public_cert.pem }}}:
+Repeat the above with {{{server_public_cert.pem}}}:
 
 {{{
 from simian.mac import models
 
+PEM_NAME = 'server_public_cert.pem'
 PEM = """-----BEGIN CERTIFICATE-----
 :::insert your key here:::  -----END CERTIFICATE-----"""
 
-public_cert = models.KeyValueCache(key_name='server_public_cert.pem', text_value=PEM)
-public_cert.put()
+models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+print "Success!"
 }}}
 
-And {{{ ca_public_cert.pem }}}:
-
-Repeat the above with {{{ server_public_cert.pem }}}:
+And {{{ca_public_cert.pem}}}:
 
 {{{
 from simian.mac import models
 
+PEM_NAME = 'ca_public_cert.pem'
 PEM = """-----BEGIN CERTIFICATE-----
 :::insert your key here:::  -----END CERTIFICATE-----"""
 
-public_cert = models.KeyValueCache(key_name='ca_public_cert.pem', text_value=PEM)
-public_cert.put()
+models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+print "Success!"
 }}}
 
 = Packaging a Deployable Client =
