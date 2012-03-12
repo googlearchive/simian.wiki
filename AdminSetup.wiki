@@ -86,7 +86,7 @@ PEM = """
 -----END RSA PRIVATE KEY-----
 """.strip()
 
-models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
 }}}
 
@@ -102,7 +102,7 @@ PEM = """
 -----END CERTIFICATE-----
 """.strip()
 
-models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
 }}}
 
@@ -118,7 +118,7 @@ PEM = """
 -----END CERTIFICATE-----
 """.strip()
 
-models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
+models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
 print "Success!"
 }}}
 
