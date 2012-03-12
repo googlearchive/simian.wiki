@@ -67,7 +67,7 @@ Estimated Time: *5 minutes*
 
 Estimated Time: *10-60 minutes*
 
-It is critical that you populate your server with a RSA private key and its paired public cert for Simian to function.
+It is critical that you populate your server with a RSA private key and its paired public cert for Simian to function.  This only needs to be done once, or whenever you wish to change certificates, not every time you deploy a server.
 
 See the wiki section SimianAndCertificates for more information about certificates use and creation.
 
@@ -83,6 +83,32 @@ PRIVATE_CERT_PEM = """-----BEGIN RSA PRIVATE KEY-----
 
 private_cert = models.KeyValueCache(key_name='server_private_cert.pem', text_value=PRIVATE_CERT_PEM)
 private_cert.put()
+}}}
+
+Repeat the above with {{{ server_public_cert.pem }}}:
+
+{{{
+from simian.mac import models
+
+PEM = """-----BEGIN CERTIFICATE-----
+:::insert your key here:::  -----END CERTIFICATE-----"""
+
+public_cert = models.KeyValueCache(key_name='server_public_cert.pem', text_value=PEM)
+public_cert.put()
+}}}
+
+And {{{ ca_public_cert.pem }}}:
+
+Repeat the above with {{{ server_public_cert.pem }}}:
+
+{{{
+from simian.mac import models
+
+PEM = """-----BEGIN CERTIFICATE-----
+:::insert your key here:::  -----END CERTIFICATE-----"""
+
+public_cert = models.KeyValueCache(key_name='ca_public_cert.pem', text_value=PEM)
+public_cert.put()
 }}}
 
 = Packaging a Deployable Client =
