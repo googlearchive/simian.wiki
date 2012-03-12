@@ -46,7 +46,11 @@ touch index.txt
 echo 00000001 > serial
 }}}
 
-*Important* Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current directory. The changed version should look like {{{dir = .}}}.
+== Edit the openssl.conf ==
+
+Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current directory. The changed version should look like {{{dir = .}}}.
+
+== Creating CA identity ==
 
 Now, create the CA key with a strong password:
 
