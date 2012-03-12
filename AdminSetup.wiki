@@ -81,7 +81,8 @@ from simian.mac import models
 
 PEM_NAME = 'server_private_cert.pem'
 PEM = """-----BEGIN RSA PRIVATE KEY-----
-:::insert your key here:::  -----END RSA PRIVATE KEY-----"""
+:::insert your key here:::
+-----END RSA PRIVATE KEY-----"""
 
 models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
 print "Success!"
@@ -94,7 +95,8 @@ from simian.mac import models
 
 PEM_NAME = 'server_public_cert.pem'
 PEM = """-----BEGIN CERTIFICATE-----
-:::insert your key here:::  -----END CERTIFICATE-----"""
+:::insert your key here:::
+-----END CERTIFICATE-----"""
 
 models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
 print "Success!"
@@ -107,7 +109,8 @@ from simian.mac import models
 
 PEM_NAME = 'ca_public_cert.pem'
 PEM = """-----BEGIN CERTIFICATE-----
-:::insert your key here:::  -----END CERTIFICATE-----"""
+:::insert your key here:::
+-----END CERTIFICATE-----"""
 
 models.KeyValueCache(key_name=PEM_NAME, text_value=PEM).put()
 print "Success!"
