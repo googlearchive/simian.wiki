@@ -70,7 +70,7 @@ The output should be something like:
 
    {{{issuer= /C=AU/ST=Some-State/O=Internet Widgits Pty Ltd}}}
 
-Note that this output format differs from how Simian renders DNs, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
+Note that this output format differs from how DNs are specified in Simian's {{{ etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
 
 Guard your {{{ca.key}}} as secret, but make {{{ca.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
 
@@ -93,7 +93,7 @@ openssl ca -config openssl.cnf -in server.csr \
 -policy policy_anything -out newcerts/server.pem 
 }}}
 
-Now you have {{{newcerts/server.pem}}} and {{{private/server.key}}} for your server.
+Again, guard your {{{server.key}}} as secret, but make {{{newcerts/server.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/server_public_cert.pem }}}
 
 == Creating client identities  ==
 
