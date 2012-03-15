@@ -106,7 +106,8 @@ The individual public cert and private key for each of your clients will need to
 This creates the private key and a request for a certificate from your CA:
 
 {{{
-openssl req -config openssl.cnf -sha1 -new -nodes -out unique_client_uuid_here.csr -keyout private/unique_client_uuid_here.key
+openssl req -config openssl.cnf -sha1 -new -nodes -out unique_client_uuid_here.csr \
+-keyout private/unique_client_uuid_here.key
 }}}
 
 Now, sign your client certificate with the CA identity:
