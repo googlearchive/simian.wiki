@@ -2,7 +2,7 @@
 
 = Packaging a Deployable Client =
 
- # Ensure your admin machine is setup, configured, and all tests are passing per the [AdminSetup AdminSetup documentation].
+ # Before you start packaging a client, you should first complete the [AdminSetup] and [Configuration] docs.
  # Execute {{{make dmg}}} to create a DMG to deploy to your fleet. Some users have reported the need: {{{sudo make dmg}}}.
  # Note that this DMG includes both Simian and Munki for initial deployment convenience.  Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, etc.
 
