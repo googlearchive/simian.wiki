@@ -101,7 +101,7 @@ The steps in *Creating server identities* above must be repeated for each client
 
 You will probably want to script this or supply default values in {{{openssl.cnf}}} to ease the administrative burden of replicating this task. For example you can define the default organization name, state/province, etc values.
 
-The individual public cert and private key for each of your clients will need to be distributed to them. For clients, the public cert becomes {{{ etc/simian/certs/unique_client_uuid_here.pem }}} and the private key become {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} (notice the new extension).
+The individual public cert and private key for each of your clients will need to be distributed to them. 
 
 This creates the private key and a request for a certificate from your CA:
 
@@ -118,3 +118,7 @@ openssl ca -config openssl.cnf -in unique_client_uuid_here.csr \
 -cert newcerts/ca.pem -keyfile private/ca.key \
 -policy policy_anything -out newcerts/unique_client_uuid_here.pem 
 }}}
+
+Then copy your new cert and key to your client working directory:
+ * the public cert should be copied to {{{ etc/simian/certs/unique_client_uuid_here.pem }}}
+ * the private key should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} (notice the new extension)
