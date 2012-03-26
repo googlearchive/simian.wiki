@@ -9,7 +9,23 @@
 = Certificates =
 
 The Simian package generated above will create empty directories {{{/etc/simian/ssl/certs/}}} and {{{/etc/simian/ssl/private_key/}}}. 
-Simian admins must come up with their own mechanism for assigning and distributing certificates to client machines. 
+Simian admins must come up with their own mechanism for assigning and distributing certificates to client machines.
+
+= Testing Simian Auth =
+
+To test Simian configurations, including the validity of your certificates and communication with the server, you can execute the following command:
+
+{{{
+simianauth --debug
+}}}
+
+This should plenty of debug output, ending in a line containing an {{{Auth1Token}}} similar to below:
+
+{{{
+Auth1Token=OTYyeDQzN3E2ODA0NzQ0NTQzMzI1MDQwzTUzMjQ5NTM1NjI1NjM=; secure; httponly;
+}}}
+
+If you do not get an {{{Auth1Token}}} and the debug output doesn't make it clear why, please copy/paste the debug output into an email to [mailto:simian-discuss@googlegroups.com simian-discuss@googlegroups.com]
 
 = Configuring Munki =
 
