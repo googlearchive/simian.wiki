@@ -131,7 +131,7 @@ Each of your clients need to have their own cert and private key populated to sp
  * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ /etc/simian/certs/}}}
  * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ /etc/simian/ssl/private_keys/}}}
 
-We can't anticipate all setup scenarios for your organization nor tools you may use to distribute each individual cert/key pair to your clients. Perhaps the following general purpose shell statement would help you to package your certs/keys for individual distribution to each client.
+We can't anticipate all setup scenarios for your organization and tools you may use to distribute each individual cert/key pair to clients. However the following general purpose shell statement will help you to package your certs/keys for individual distribution to each client.
 
 {{{
 
