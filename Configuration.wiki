@@ -68,12 +68,12 @@ applesus = true
 # Variables to supplement Puppet's facter. 
 # Any variables not returned by facter will be populated from the values here.
 # For deployments lacking Puppet/facter, these will be used exhaustively.
-certname = 'foo-cert-name'
-primary_user = 'foouser'
-hostname = 'foohost'
-configtrack = 'stable'
-simiantrack = 'stable'
-site = 'MTV'
+certname = foo-cert-name
+primary_user = foouser
+hostname = foohost
+configtrack = stable
+simiantrack = stable
+site = MTV
 location = US-MTV-FOO
 
 }}}
