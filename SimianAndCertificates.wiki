@@ -101,14 +101,10 @@ openssl ca -config openssl.cnf -in server.csr \
 -md sha1 -days 3650 -notext \
 -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
 -policy policy_anything -out newcerts/server_public_cert.pem \
--passin env:CAPASS -batch
+-passin env:CAPASS -batch && rm -f newcerts/01.pem
 }}}
 
-Note that openssl has created {{{newcerts/01.pem}}} in addition to {{{newcerts/server_public_cert.pem}}} that we specifically requested with the {{{-out}}} option. Just delete it:
-
-{{{
-rm -f newcerts/01.pem
-}}}
+Note that openssl has created {{{newcerts/01.pem}}} in addition to {{{newcerts/server_public_cert.pem}}} that we specifically requested with the {{{-out}}} option. We deleted it at the end.
 
 Guard your {{{private/server_private_key.pem}}} as secret and use it in your Simian server configuration. Make {{{newcerts/server_public_cert.pem}}} part of your Simian configuration, as {{{ etc/simian/ssl/server_public_cert.pem }}}
 
