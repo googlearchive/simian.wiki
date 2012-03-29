@@ -131,7 +131,7 @@ Copy your new cert and private key to your client working directory:
  * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/certs/}}}
  * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/ssl/private_keys/}}}
 
-We can't anticipate all setup scenarios for your organization, but perhaps this general purpose shell statement would help you to package your certs/keys for each client:
+We can't anticipate all setup scenarios for your organization, but perhaps the following general purpose shell statement would help you to package your certs/keys for each client. Use some distribution method to send this tarball to each of your clients.
 
 {{{
 
