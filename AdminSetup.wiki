@@ -58,10 +58,12 @@ Estimated Time: *5 minutes*
 
  # Make configuration modifications in {{{PWD/etc/simian}}} per the [Configuration] Wiki.
   * This includes editing {{{PWD/etc/simian/settings.cfg}}}.
- # From the Simian root directory, run {{{make server_config}}}.
-  * This generates a bundle to upload to App Engine, including symlinks to various dependencies.
-  * It also generates an application ID from {{{PWD/etc/simian/settings.cfg}}} {{{ domain }}} and {{{ subdomain }}} values, and updates {{{gae_bundle/app.yaml}}} accordingly.
- # Finally, to deploy to App Engine using Google App Engine Launcher or by running: {{{make release}}}
+ # To deploy to App Engine, run {{{make release}}}, which:
+  * creates a bundle to upload to App Engine.
+  * symlinks various Python dependencies in the bundle.
+  * generates an application ID from {{{PWD/etc/simian/settings.cfg}}} {{{ domain }}} and {{{ subdomain }}} values, and updates {{{gae_bundle/app.yaml}}} accordingly.
+  * compiles the Simian JavaScript source using the Closure Compiler Service.
+  * runs {{{appcfg.py update gae_bundle/}}} to upload the bundle to App Engine.
 
 == Setup Simian RSA Private Key and Public Cert ==
 
