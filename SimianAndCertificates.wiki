@@ -55,7 +55,10 @@ Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current direc
 Now, create the CA key with a strong password:
 
 {{{
-openssl req -config openssl.cnf -new -sha1 -x509 -days 3650 -extensions v3_ca -keyout private/ca.key -out newcerts/ca_public_cert.pem
+openssl req -config openssl.cnf -new -sha1 -x509 \
+-days 3650 -extensions v3_ca \
+-keyout private/ca.key \
+-out newcerts/ca_public_cert.pem
 }}}
 
 You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. *Be sure to define a common name for your CA.*
