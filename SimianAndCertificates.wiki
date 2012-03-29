@@ -52,18 +52,27 @@ Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current direc
 
 == Creating CA identity ==
 
-Now, create the CA key with a strong password:
+To make our examples easier to follow we are going to use an environment variable to store your CA key password. Please use your own security discretion regarding this tactic.
+
+{{{
+export CAPASS='my strong password goes here'
+}}}
+
+Now, create the CA key:
 
 {{{
 openssl req -config openssl.cnf -new -sha1 -x509 \
 -days 3650 -extensions v3_ca \
 -keyout private/ca.key \
--out newcerts/ca_public_cert.pem
+-out newcerts/ca_public_cert.pem \
+-passin env:CAPASS
 }}}
+
+To make the rest of our examples easier to follow or script, please set the password you just used for CA key creation into an environment variable:
 
 You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. *Be sure to define a common name for your CA.*
 
-Take note of what the final issuer value is since you will need to configure Simian with it. For example:
+Take note of what the final issuer value is since you will need to configure the Simian server setting {{{required_issuer}}} with it. For example:
 
 {{{
 openssl x509 -in newcerts/ca_public_cert.pem -issuer -noout
@@ -73,7 +82,7 @@ If you had used default openssl values the output should be something like:
 
    {{{issuer= /C=AU/ST=Some-State/O=Internet Widgits Pty Ltd}}}
 
-Note that this output format differs from how DNs are specified in Simian's {{{ etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}, note the use of a comma to join the fields.
+Note that this output format differs from how DNs are specified in Simian's {{{etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}, note the use of a comma to join the fields.
 
 Guard your {{{ca.key}}} as secret, but make {{{ca_public_cert.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
 
@@ -96,7 +105,8 @@ Now, sign your server certificate with the CA identity:
 openssl ca -config openssl.cnf -in server.csr \
 -md sha1 -days 3650 -notext \
 -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
--policy policy_anything -out newcerts/server_public_cert.pem
+-policy policy_anything -out newcerts/server_public_cert.pem \
+-passin env:CAPASS
 }}}
 
 Note that openssl has created {{{newcerts/01.pem}}} in addition to {{{newcerts/server_public_cert.pem}}} that we specifically requested with the {{{-out}}} option. Just delete it:
@@ -111,13 +121,13 @@ Guard your {{{private/server_private_key.pem}}} as secret and use it in your Sim
 
 The steps in *Creating server identities* above must be repeated for each client with alternative names for the cert and keyfiles.
 
-Our examples here will create key/cert pairs with naming based on the serial number that openssl increments.
+Our examples here will create key/cert pairs with naming based on your machine's Apple serial number.
 
-If you want to form more specific DNs for your machines you may wish to supply default values in {{{openssl.cnf}}}. Obviously the steps below are meant to get you started with a few clients rather than provide an entire CA solution including cert distribution, revocation, etc.
+If you want to form more specific DNs for your machines you may wish to supply default values in {{{openssl.cnf}}} and tweak our example openssl commands. We are just trying to get you started, but obviously a large enterprise needs a fully fledged CA setup.
 
 The individual public cert and private key for each of your clients will need to be distributed to them after creation.
 
-This creates the private key and a request for a certificate from your CA:
+This command creates the private key and a request for a certificate from your CA:
 
 {{{
 rm -f client.csr
@@ -125,7 +135,7 @@ rm -f client.csr
 openssl req -config openssl.cnf -sha1 -new -nodes \
 -out client.csr \
 -keyout private/$(cat serial).pem \
--subj "/CN=$(cat serial)"
+-subj "/CN=MACHINE_SERIAL_NUMBER"
 }}}
 
 Now, sign your client certificate with the CA identity:
@@ -134,7 +144,8 @@ Now, sign your client certificate with the CA identity:
 openssl ca -config openssl.cnf -in client.csr \
 -md sha1 -days 3650 -notext \
 -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
--policy policy_anything
+-policy policy_anything \
+-passin env:CAPASS
 }}}
 
 Now you should have {{{CA/newcerts/01.pem}}} and {{{CA/private/01.pem}}}. Also {{{index.txt}}} will be updated to contain a list of all certs you have signed in this small CA, and {{{serial}}} will have been incremented.
