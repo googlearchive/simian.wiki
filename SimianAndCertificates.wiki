@@ -96,10 +96,16 @@ Now, sign your server certificate with the CA identity:
 openssl ca -config openssl.cnf -in server.csr \
 -md sha1 -days 3650 -notext \
 -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
--policy policy_anything -out newcerts/server_public_cert.pem 
+-policy policy_anything -out newcerts/server_public_cert.pem
 }}}
 
-Again, guard your {{{server_private_key.pem}}} as secret, but make {{{newcerts/server_public_cert.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/server_public_cert.pem }}}
+Note that openssl has created {{{newcerts/01.pem}}} in addition to {{{newcerts/server_public_cert.pem}}} that we specifically requested with the {{{-out}}} option. Just delete it:
+
+{{{
+rm -f newcerts/01.pem
+}}}
+
+Guard your {{{private/server_private_key.pem}}} as secret and use it in your Simian server configuration. Make {{{newcerts/server_public_cert.pem}}} part of your Simian configuration, as {{{ etc/simian/ssl/server_public_cert.pem }}}
 
 == Creating client identities  ==
 
