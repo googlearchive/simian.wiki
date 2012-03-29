@@ -58,19 +58,19 @@ Now, create the CA key with a strong password:
 openssl req -config openssl.cnf -new -sha1 -x509 -days 3650 -extensions v3_ca -keyout private/ca.key -out newcerts/ca_public_cert.pem
 }}}
 
-You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. Be sure to define a common name for your CA.
+You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. *Be sure to define a common name for your CA.*
 
-Be sure to take note of what the final issuer value is since you will need to configure Simian with it. For example:
+Take note of what the final issuer value is since you will need to configure Simian with it. For example:
 
 {{{
 openssl x509 -in newcerts/ca_public_cert.pem -issuer -noout
 }}}
 
-The output should be something like:
+If you had used default openssl values the output should be something like:
 
    {{{issuer= /C=AU/ST=Some-State/O=Internet Widgits Pty Ltd}}}
 
-Note that this output format differs from how DNs are specified in Simian's {{{ etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
+Note that this output format differs from how DNs are specified in Simian's {{{ etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}, note the use of a comma to join the fields.
 
 Guard your {{{ca.key}}} as secret, but make {{{ca_public_cert.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
 
