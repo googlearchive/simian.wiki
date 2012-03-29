@@ -149,7 +149,7 @@ We can't anticipate all setup scenarios for your organization and tools you may 
 
 mkdir -p dist 
 
-for cert in newcerts/[0-9]*.pem ; do 
+for cert in newcerts/[0-9A-F][0-9A-F]*.pem ; do 
   bn=$(basename $cert .pem)
   rm -rf tmp
   mkdir -p tmp/etc/simian/ssl/{certs,private_keys}/  
