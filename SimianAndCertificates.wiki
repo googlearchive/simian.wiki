@@ -107,7 +107,7 @@ This creates the private key and a request for a certificate from your CA:
 
 {{{
 openssl req -config openssl.cnf -sha1 -new -nodes -out unique_client_uuid_here.csr \
--keyout private/unique_client_uuid_here.key
+-keyout private/$(cat serial).pem
 }}}
 
 Now, sign your client certificate with the CA identity:
@@ -122,5 +122,5 @@ openssl ca -config openssl.cnf -in unique_client_uuid_here.csr \
 openssl will keep track of your serial number in the file {{{serial}}} and automatically generate sequentially numbered public cert file in {{{CA/newcerts/SERIALNUMBER.pem}}}. For example, your first cert will be {{{CA/newcerts/01.pem}}}. Also {{{index.txt}}} will be updated to contain a list of all certs you have signed in this small CA.
 
 Copy your new cert and private key to your client working directory:
- * the cert {{{SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/certs/unique_client_uuid_here.pem }}} from {{{CA/newcerts/}}}
- * the private key should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} (notice the new extension) from {{{CA/private/}}}
+ * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/certs/unique_client_uuid_here.pem }}}
+ * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}}
