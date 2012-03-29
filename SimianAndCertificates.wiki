@@ -172,4 +172,6 @@ done
 
 }}}
 
-In {{{dist/}}} are tarballs for each machine. Install them through some mechanism or adapt the above to generate other types of packages to install on each machine.
+In {{{dist/}}} are generated tarballs, one for each machine. Install the tarball on the machine or adapt the code above to form another kind of distribution package type.
+
+Once you have completed all of the steps in this document you have all certificates ready to supply to clients or to the server for configuration.
