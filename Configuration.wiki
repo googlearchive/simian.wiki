@@ -69,6 +69,10 @@ Simian is designed to harvest necessary machine info from Puppet's "facter" comm
 {{{
 [settings]
 
+subdomain = example 
+domain = appspot.com
+required_issuer = CN=ca-server.example.com
+
 applesus = true
 # Variables to supplement Puppet's facter. 
 # Any variables not returned by facter will be populated from the values here.
