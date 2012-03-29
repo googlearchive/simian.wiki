@@ -22,23 +22,22 @@ Note: the certificates above are not used for the HTTPS transport itself.  These
 
 = Configuration Files =
 
-The configuration files, {{{/etc/simian/{common,client,server.cfg}}}}, are used by both the Simian clients (simianadmin and simianauth) and server. The clients read the config files directly, while {{{make config}}} uses Python's !ConfigParser is used to auto-generate a settings module, {{{gae_bundle/settings.py}}}, for deployment to Google App Engine.
+The configuration file {{{/etc/simian/settings.cfg}}} are used by both the Simian clients (simianadmin and simianauth) and during server config. The clients read the config files directly, while {{{make config}}} uses Python's !ConfigParser to auto-generate a settings module, {{{gae_bundle/settings.py}}}, for deployment to Google App Engine.
 
-Variables in the config file in the sections ending in {{{_extconfig}}} must exist, but may be left empty to fetch from external sources.  On the server this means the value will be retrieved via models.!KeyValueCache.!MemcacheWrappedGet() and on the client it means the value will be loaded from a file on disk in {{{config_path}}} or {{{config_ssl_path}}} with a matching name.  One exception is configuration fields ending in {{{_pem}}}, where the files must instead end in {{{.pem}}}.
+== settings.cfg values ==
 
-
-== common.cfg values ==
 === Required === 
  * *subdomain*: the subdomain to your app. i.e. "example" if your app is available at http://example.appspot.com
  * *domain*: the domain your app is hosted on.  This is typically appspot.com, unless you're using Google App Engine for Business.
  * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
+
 === Optional ===
  * *ca_public_cert_pem*: a PEM formatted ca_public_cert.pem string; leave blank to read this from {{{/etc/simian/ca_public_cert.pem}}}
  * *server_public_cert_pem*: a PEM formatted server_public_cert.pem string; leave blank to read this from {{{/etc/simian/server_public_cert.pem}}}
 
 === common.cfg example ===
 {{{
-[common]
+[settings]
 
 subdomain = example 
 domain = appspot.com
@@ -46,92 +45,10 @@ domain = appspot.com
 # The full DN of the CA that Simian certificates are signed by. 
 required_issuer = CN=ca-server.example.com
 
-[common_extconfig]
-
-ca_public_cert_pem =
-server_public_cert_pem =
 }}}
 
-
-
-
-== server.cfg values == 
-=== Required ===
- * *email_domain*: the domain of owner email addresses.
- * *email_sender*: the email address of the sender of emails from the server; note: this email must be an admin of your application per [http://code.google.com/appengine/docs/python/mail/sendingmail.html App Engine Mail documentation]
- * *email_reply_to*: the reply_to email address for outgoing emails.
- * *welcome_email_subject*: the subject of the welcome email; must contain one and only one "%s" for hostname concatenation.
- * *welcome_email_body*: multi-line welcome email body; after the first, lines must start with a space for !ConfigParser compatibility.
-
 === Optional ===
- * *uuid_lookup_url*: URL of your own internal tool for host uuid lookup.
-     * For example, if you have an internal inventory tool for your machines, this link might be http://inventory/search?uuid=uuid_will_be_placed_here"
- * *owner_lookup_url*: URL of your own internal tool for user lookup.
-     * Much like uuid lookup, this might be http://companydirectory/search?user=owner_username_will_be_placed_here
- * *admins*: list of admin user email addresses; these must be valid Google Accounts.
- * *security_users*: list of security user email addresses to give limited admin access; these must be valid Google Accounts.
- * *support_users*: list of support user email addresses to give limited admin access; these must be valid Google Accounts.
- * *security_users_manifest_mod_pkgs*: list of Munki pkginfo names to allow security_users to inject into manifests.
- * *email_admin_list*: single email address list/group to email for administrative alerts and notifications.
- * *api_info_key*: secret key to use for the Info API URL handler, which does not require Google Account authentication. 
-
-=== server.cfg example ===
-{{{
-[server]
-
-# Web interface settings
-# uuid/owner-uid will be appended to URL like http://url/<uuid or owner-uid>
-uuid_lookup_url = http://uuid_lookup_tool.example.com/
-owner_lookup_url = http://owner_lookup_tool.example.com/
-
-# Email settings
-email_domain = example.com
-email_sender = Simian Team <admin-user@example.com>
-email_reply_to = Simian Team <email-list@example.com>
-# Must contain a single "%s" for hostname.
-welcome_email_subject = New Mac Updates - please reboot %s
-# Multi-line body requires a space before each subsequent line.
-welcome_email_body = Greetings,
- A new management application, Simian, has been installed on your computer.
- Please reboot at your earliest convenience.
-
- - Mac Admin Team
-
-[server_extconfig]
-
-# String email group to send admin notifications to.
-email_admin_list = 'foogroup@example.com'
-
-# List of email addresses that should have Admin access to the server. 
-admins = [fooadmin@example.com, fooadmin2@example.com]
-
-# List of email addressess that should have security user access to the server.
-security_users = [sec1@example.com, sec2@example.com]
-
-# List of email addressess that should have support user access to the server.
-support_users = [ops1@example.com, ops2@example.com]
-
-# List of Munki pkginfo names that security users can inject into manifests.
-security_users_manifest_mod_pkgs = [FooMunkiPkginfoName]
-
-# Secret key for /api/info requests; if unset, this URL blocks all traffic.
-api_info_key =
-}}}
-
-
-
-
-
-== client.cfg values == 
-=== Required ===
- * *config_path*: path to config directory, likely {{{/etc/simian/}}}
- * *config_ssl_path*: path to SSL directory containing client-required certificates, likely {{{/etc/simian/ssl}}}
- * *applesus*: boolean to enable Simian Apple Software Update support or not.
- * *certname*: the certificate name in use by Puppet, used for Simian UUID.
-   * this setting is required, so there is no default.
-   * omit the ".pem" extension.
-=== Optional ===
-Simian is designed to harvest necessary machine info from Puppet's "facter" command. The binary {{{simianfacter}}} wraps facter, so that if facter doesn't exist or lacks any of the below configurations the values are pulled from client.cfg:
+Simian is designed to harvest necessary machine info from Puppet's "facter" command. The binary {{{simianfacter}}} wraps facter, so that if facter doesn't exist or lacks any of the below configurations the values are pulled from settings.cfg:
  * *primary_user*: the primary user of the machine.
   * default: most common user from {{{ last -100 }}}
  * *hostname*: the Mac machine name.
@@ -146,21 +63,10 @@ Simian is designed to harvest necessary machine info from Puppet's "facter" comm
   * default: empty
  * *root_ca_cert_chain_pem*: a PEM formatted root_ca_cert_chain.pem string; leave blank to read this from {{{/usr/bin/security}}}
 
-=== client.cfg example ===
+=== Example ===
 {{{
-[client]
-
-# Path to directory of client certificates (client public cert and private key).
-# If you're using Puppet for configuration management, this can be set to:
-#   /etc/puppet/ssl/
-#
-# This directory should contain two subdirectories:
-# ./certs/<certname below or from facter>.pem
-# ./private_keys/<private key of cert above>.pem
-client_ssl_path = /etc/simian/ssl/
-
+[settings]
 applesus = true
-
 # Variables to supplement Puppet's facter. 
 # Any variables not returned by facter will be populated from the values here.
 # For deployments lacking Puppet/facter, these will be used exhaustively.
@@ -172,7 +78,4 @@ simiantrack = 'stable'
 site = 'MTV'
 location = US-MTV-FOO
 
-[client_extconfig]
-
-root_ca_cert_chain_pem =
 }}}
