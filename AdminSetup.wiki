@@ -71,7 +71,7 @@ It is critical that you populate your server with a RSA private key and its pair
 
 See the wiki section SimianAndCertificates for more information about certificates use and creation.
 
-After creating your private key and certificates, visit https://example.appspot.com/admin/config to upload them to the server.
+After creating your private key and certificates, visit the Admin Tools -> Config section of your Simian web UI to upload them to the server. i.e. if your site is example.appspot.com: https://example.appspot.com/admin/config
 
 = Packaging a Deployable Client =
 
