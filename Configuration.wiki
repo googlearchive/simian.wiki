@@ -10,13 +10,19 @@ A path for editing a working copy of the configuration directory is created by t
 
 = Certificates =
 
-The following certificates should exist in {{{/etc/simian/ssl/}}}:
+The following files should exist in {{{/etc/simian/ssl/}}}:
 
  * *ca_public_cert.pem*: the certificate for the CA of the server and client certificates.
  * *server_public_cert.pem*: the public certificate, signed by the CA, for the server.
  * *root_ca_cert_chain.pem* (optional): the root CA certificate chain to validate the server certificate. If not specified, {{{/usr/bin/security}}} is used to obtain the root CA certificates chain.  Depending on your security preferences, this default may suffice.
- * *certs/unique_client_uuid_here.pem*: public certificate (unique to each client)
- * *private_keys/unique_client_uuid_here.pem*: private key (unique to each client)
+
+The following files should exist in {{{/etc/simian/ssl/certs/}}}:
+
+ * *unique_client_uuid_here.pem*: public certificate (unique to each client)
+
+The following files should exist in {{{/etc/simian/ssl/private_keys/}}}:
+
+ * *unique_client_uuid_here.pem*: private key (unique to each client)
 
 Note: the certificates above are not used for the HTTPS transport itself.  These are used during the additional authentication steps that occur between the Simian client/server.  See the *Custom Authentication* section of DesignDocument for more information.
 
