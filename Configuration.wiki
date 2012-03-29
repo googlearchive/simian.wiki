@@ -63,6 +63,7 @@ Simian is designed to harvest necessary machine info from Puppet's "facter" comm
 === Example ===
 {{{
 [settings]
+
 applesus = true
 # Variables to supplement Puppet's facter. 
 # Any variables not returned by facter will be populated from the values here.
