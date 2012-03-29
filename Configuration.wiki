@@ -31,10 +31,6 @@ The configuration file {{{/etc/simian/settings.cfg}}} is read by the client each
  * *domain*: the domain your app is hosted on.  This is typically appspot.com, unless you're using Google App Engine for Business.
  * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
 
-=== Optional ===
- * *ca_public_cert_pem*: a PEM formatted ca_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/ca_public_cert.pem}}}
- * *server_public_cert_pem*: a PEM formatted server_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/server_public_cert.pem}}}
-
 === settings.cfg example ===
 {{{
 [settings]
