@@ -84,7 +84,10 @@ Now that you have created your CA you can start creating certificates signed by 
 This creates the private key and a request for a certificate from your CA:
 
 {{{
-openssl req -config openssl.cnf -sha1 -new -nodes -out server.csr -keyout private/server_private_key.pem
+openssl req -config openssl.cnf -sha1 -new -nodes \
+-out server.csr \
+-keyout private/server_private_key.pem \
+-subj "/CN=simian-server"
 }}}
 
 Now, sign your server certificate with the CA identity:
