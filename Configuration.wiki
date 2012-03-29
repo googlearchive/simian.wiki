@@ -37,7 +37,7 @@ The configuration file {{{/etc/simian/settings.cfg}}} is read by the client each
  * *domain*: the domain your app is hosted on.  This is typically appspot.com, unless you're using Google App Engine for Business.
  * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
 
-=== settings.cfg example ===
+=== Example ===
 {{{
 [settings]
 
