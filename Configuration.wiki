@@ -2,7 +2,7 @@
 
 = Overview =
 
-The path {{{/etc/simian/}}} is used to store all Simian configurations. This directory must include the configuration file, {{{simian.cfg}}}, as well as several certificates.
+The path {{{/etc/simian/}}} is used to store all Simian configurations. This directory must include the configuration file, {{{settings.cfg}}}, as well as several certificates.
 
 A path for editing a working copy of the configuration directory is created by the distribution at {{{PWD/etc/simian/}}}.
 
