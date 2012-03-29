@@ -42,13 +42,10 @@ First create a directory structure for your CA:
 mkdir -p CA/private CA/newcerts CA/crl
 cd CA
 cp /System/Library/OpenSSL/openssl.cnf .
+sed -i .bak 's/^dir.*=.*/dir = ./' openssl.cnf
 touch index.txt
 echo 00000001 > serial
 }}}
-
-== Edit the openssl.conf ==
-
-Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current directory. The changed version should look like {{{dir = .}}}.
 
 == Creating CA identity ==
 
