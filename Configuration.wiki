@@ -58,7 +58,6 @@ Simian is designed to harvest necessary machine info from Puppet's "facter" comm
   * default: empty
  * *location*: the location the machine is located in.
   * default: empty
- * *root_ca_cert_chain_pem*: a PEM formatted root_ca_cert_chain.pem string; leave blank to read this from {{{/usr/bin/security}}}
 
 === Example ===
 {{{
@@ -68,12 +67,12 @@ applesus = true
 # Variables to supplement Puppet's facter. 
 # Any variables not returned by facter will be populated from the values here.
 # For deployments lacking Puppet/facter, these will be used exhaustively.
-certname = 'foo-cert-name'
-primary_user = 'foouser'
-hostname = 'foohost'
-configtrack = 'stable'
-simiantrack = 'stable'
-site = 'MTV'
-location = 'US-MTV-FOO'
+certname = foo-cert-name
+primary_user = foouser
+hostname = foohost
+configtrack = stable
+simiantrack = stable
+site = MTV
+location = US-MTV-FOO
 
 }}}
