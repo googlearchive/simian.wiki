@@ -12,9 +12,9 @@ Similarly, because your Simian server will offer a wildcard `*`.appspot.com SSL 
 
 Therefore once the SSL layer is established, Simian additionally exchanges a second set of messages with signatures and certificates to allow both the Simian client and Simian server instance to fully verify their exact identities. The SSL layer is still used to provide end to end encryption/MITM prevention.
 
-= Client Certificate Locations =
+= Client Certificates =
 
-The following files should exist in {{{/etc/simian/ssl/}}}:
+The following files should exist on each client in {{{/etc/simian/ssl/}}}:
 
  * *ca_public_cert.pem*: the certificate for the CA of the server and client certificates.
  * *server_public_cert.pem*: the public certificate, signed by the CA, for the server.
