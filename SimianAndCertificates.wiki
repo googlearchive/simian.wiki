@@ -101,7 +101,7 @@ openssl ca -config openssl.cnf -in server.csr \
 -md sha1 -days 3650 -notext \
 -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
 -policy policy_anything -out newcerts/server_public_cert.pem \
--passin env:CAPASS
+-passin env:CAPASS -batch
 }}}
 
 Note that openssl has created {{{newcerts/01.pem}}} in addition to {{{newcerts/server_public_cert.pem}}} that we specifically requested with the {{{-out}}} option. Just delete it:
@@ -116,52 +116,64 @@ Guard your {{{private/server_private_key.pem}}} as secret and use it in your Sim
 
 The steps in *Creating server identities* above must be repeated for each client with alternative names for the cert and keyfiles.
 
-Our examples here will create key/cert pairs with naming based on your machine's Apple serial number.
+For our example we are naming each certificate Common Name based on the machine's serial number. This will coincide with {{{simianfacter}}} looking for a certificate based on the machine serial number so that no specific configuration change to {{{settings.cfg}}} is required per host.
 
-If you want to form more specific DNs for your machines you may wish to supply default values in {{{openssl.cnf}}} and tweak our example openssl commands. We are just trying to get you started, but obviously a large enterprise needs a fully fledged CA setup.
+If you want to form more specific DNs for your machines you may wish to supply default values in {{{openssl.cnf}}} and tweak our example openssl commands. We are just trying to get you started. Obviously a large enterprise needs a fully fledged CA setup.
 
 The individual public cert and private key for each of your clients will need to be distributed to them after creation.
 
-This command creates the private key and a request for a certificate from your CA:
+Put a list of your hardware serial numbers into a file. Put each serial number on its own line or separated by spaces. Example:
 
 {{{
-rm -f client.csr
-
-openssl req -config openssl.cnf -sha1 -new -nodes \
--out client.csr \
--keyout private/$(cat serial).pem \
--subj "/CN=MACHINE_SERIAL_NUMBER"
+echo W1234567ABC W2345678DEF > serials.txt
 }}}
 
-Now, sign your client certificate with the CA identity:
+The following step will create a private key and signed certificate for each machine in serials.txt:
 
 {{{
-openssl ca -config openssl.cnf -in client.csr \
--md sha1 -days 3650 -notext \
--cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
--policy policy_anything \
--passin env:CAPASS
+
+for serial in $(cat serials.txt) ; do 
+
+  rm -f client.csr
+
+  openssl req -config openssl.cnf -sha1 -new -nodes \
+  -out client.csr \
+  -keyout private/${serial}.pem \
+  -subj "/CN=${serial}"
+
+  openssl ca -config openssl.cnf -in client.csr \
+  -md sha1 -days 3650 -notext \
+  -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
+  -out newcerts/${serial}.pem \
+  -policy policy_anything \
+  -passin env:CAPASS -batch
+
+done
+
 }}}
 
-Now you should have {{{CA/newcerts/01.pem}}} and {{{CA/private/01.pem}}}. Also {{{index.txt}}} will be updated to contain a list of all certs you have signed in this small CA, and {{{serial}}} will have been incremented.
+Now you should have generated signed certs and keys for your machines. Also openssl will have written an index of certificates into {{{index.txt}}}}.
 
 Each of your clients need to have their own cert and private key populated to specific places:
  * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ /etc/simian/certs/}}}
  * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ /etc/simian/ssl/private_keys/}}}
 
-We can't anticipate all setup scenarios for your organization and tools you may use to distribute each individual cert/key pair to clients. However the following general purpose shell statement may help you to package all of your generated certs/keys for distribution to each individual client.
+We can't anticipate all setup scenarios for your organization and tools you may use to distribute each individual cert/key pair to clients. 
+
+However the following general purpose shell statement may help you to package all of your generated certs/keys for distribution to each individual client.
 
 {{{
 
 mkdir -p dist 
 
-for cert in newcerts/[0-9A-F][0-9A-F]*.pem ; do 
-  bn=$(basename $cert .pem)
+for cert in $(cat serials.txt) ; do
+
   rm -rf tmp
   mkdir -p tmp/etc/simian/ssl/{certs,private_keys}/  
-  cp newcerts/${bn}.pem tmp/etc/simian/ssl/certs/
+  cp newcerts/${cert}.pem tmp/etc/simian/ssl/certs/
   cp newcerts/{server,ca}_public_cert.pem tmp/etc/simian/ssl/certs/
-  cp private/${bn}.pem tmp/etc/simian/ssl/private_keys/
-  cd tmp && tar -zcf ../dist/${bn}.tgz . && cd .. && rm -rf tmp
+  cp private/${cert}.pem tmp/etc/simian/ssl/private_keys/
+  cd tmp && tar -zcf ../dist/${cert}.tgz . && cd .. && rm -rf tmp
 done
+
 }}}
