@@ -22,7 +22,7 @@ Note: the certificates above are not used for the HTTPS transport itself.  These
 
 = Configuration Files =
 
-The configuration file {{{/etc/simian/settings.cfg}}} are used by both the Simian clients (simianadmin and simianauth) and during server config. The clients read the config files directly, while {{{make config}}} uses Python's !ConfigParser to auto-generate a settings module, {{{gae_bundle/settings.py}}}, for deployment to Google App Engine.
+The configuration file {{{/etc/simian/settings.cfg}}} is read by the client each time it runs.
 
 == settings.cfg values ==
 
@@ -32,8 +32,8 @@ The configuration file {{{/etc/simian/settings.cfg}}} are used by both the Simia
  * *required_issuer*: the DN of the required issuer of your certificates; Simian's server verifies the client certificate was signed by this issuer.
 
 === Optional ===
- * *ca_public_cert_pem*: a PEM formatted ca_public_cert.pem string; leave blank to read this from {{{/etc/simian/ca_public_cert.pem}}}
- * *server_public_cert_pem*: a PEM formatted server_public_cert.pem string; leave blank to read this from {{{/etc/simian/server_public_cert.pem}}}
+ * *ca_public_cert_pem*: a PEM formatted ca_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/ca_public_cert.pem}}}
+ * *server_public_cert_pem*: a PEM formatted server_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/server_public_cert.pem}}}
 
 === common.cfg example ===
 {{{
