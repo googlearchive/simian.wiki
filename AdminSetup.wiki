@@ -71,53 +71,7 @@ It is critical that you populate your server with a RSA private key and its pair
 
 See the wiki section SimianAndCertificates for more information about certificates use and creation.
 
- # Load the App Engine Interactive Console for your newly deployed app: https://example.appspot.com/ahadmin/interactive
- # Copy and paste the following code into the Interactive Console (replacing the example code it contains at load time).
- # Replace ":::insert your x here:::" with your key/cert in appropriately.
- # Click "Run Program"
-
-{{{
-from simian.mac import models
-
-PEM_NAME = 'server_private_cert.pem'
-PEM = """-----BEGIN RSA PRIVATE KEY-----
-:::insert your key here:::
------END RSA PRIVATE KEY-----
-"""
-
-models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
-print "Success!"
-}}}
-
-Repeat the above with {{{server_public_cert.pem}}}:
-
-{{{
-from simian.mac import models
-
-PEM_NAME = 'server_public_cert.pem'
-PEM = """-----BEGIN CERTIFICATE-----
-:::insert your cert here:::
------END CERTIFICATE-----
-"""
-
-models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
-print "Success!"
-}}}
-
-And {{{ca_public_cert.pem}}}:
-
-{{{
-from simian.mac import models
-
-PEM_NAME = 'ca_public_cert.pem'
-PEM = """-----BEGIN CERTIFICATE-----
-:::insert your cert here:::
------END CERTIFICATE-----
-"""
-
-models.KeyValueCache.MemcacheWrappedSet(PEM_NAME, 'text_value', PEM)
-print "Success!"
-}}}
+After creating your private key and certificates, visit https://example.appspot.com/admin/config to upload them to the server.
 
 = Packaging a Deployable Client =
 
