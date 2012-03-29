@@ -146,7 +146,7 @@ done
 
 }}}
 
-Now you should have generated signed certs and keys for your machines. Also openssl will have written an index of certificates into {{{index.txt}}}}.
+Now you should have generated signed certs and keys for your machines. Also openssl will have written an index of certificates into {{{index.txt}}}.
 
 Each of your clients need to have their own cert and private key populated to specific places:
  * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ /etc/simian/certs/}}}
