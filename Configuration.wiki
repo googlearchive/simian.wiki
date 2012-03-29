@@ -35,7 +35,7 @@ The configuration file {{{/etc/simian/settings.cfg}}} is read by the client each
  * *ca_public_cert_pem*: a PEM formatted ca_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/ca_public_cert.pem}}}
  * *server_public_cert_pem*: a PEM formatted server_public_cert.pem string; leave blank to read this from {{{/etc/simian/ssl/server_public_cert.pem}}}
 
-=== common.cfg example ===
+=== settings.cfg example ===
 {{{
 [settings]
 
