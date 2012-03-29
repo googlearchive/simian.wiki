@@ -55,7 +55,7 @@ Edit {{{openssl.cnf}}} and change the value for "{{{dir}}}" to the current direc
 Now, create the CA key with a strong password:
 
 {{{
-openssl req -config openssl.cnf -new -sha1 -x509 -days 3650 -extensions v3_ca -keyout private/ca.key -out newcerts/ca.pem
+openssl req -config openssl.cnf -new -sha1 -x509 -days 3650 -extensions v3_ca -keyout private/ca.key -out newcerts/ca_public_cert.pem
 }}}
 
 You will be prompted for information by openssl, including a password for the private key and locality/naming information about your organization. Be sure to define a common name for your CA.
@@ -63,7 +63,7 @@ You will be prompted for information by openssl, including a password for the pr
 Be sure to take note of what the final issuer value is since you will need to configure Simian with it. For example:
 
 {{{
-openssl x509 -in newcerts/ca.pem -issuer -noout
+openssl x509 -in newcerts/ca_public_cert.pem -issuer -noout
 }}}
 
 The output should be something like:
@@ -72,7 +72,7 @@ The output should be something like:
 
 Note that this output format differs from how DNs are specified in Simian's {{{ etc/simian/common.cfg}}}, which would be {{{C=AU,ST=Some-State,O=Internet Widgits Pty Ltd}}}.
 
-Guard your {{{ca.key}}} as secret, but make {{{ca.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
+Guard your {{{ca.key}}} as secret, but make {{{ca_public_cert.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/ca_public_cert.pem }}}
 
 == Creating server identities  ==
 
@@ -81,7 +81,7 @@ Now that you have created your CA you can start creating certificates signed by 
 This creates the private key and a request for a certificate from your CA:
 
 {{{
-openssl req -config openssl.cnf -sha1 -new -nodes -out server.csr -keyout private/server.key
+openssl req -config openssl.cnf -sha1 -new -nodes -out server.csr -keyout private/server_private_key.pem
 }}}
 
 Now, sign your server certificate with the CA identity:
@@ -89,11 +89,11 @@ Now, sign your server certificate with the CA identity:
 {{{
 openssl ca -config openssl.cnf -in server.csr \
 -md sha1 -days 3650 -notext \
--cert newcerts/ca.pem -keyfile private/ca.key \
--policy policy_anything -out newcerts/server.pem 
+-cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
+-policy policy_anything -out newcerts/server_public_cert.pem 
 }}}
 
-Again, guard your {{{server.key}}} as secret, but make {{{newcerts/server.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/server_public_cert.pem }}}
+Again, guard your {{{server_private_key.pem}}} as secret, but make {{{newcerts/server_public_cert.pem}}} part of your Simian configuration, as  {{{ etc/simian/ssl/server_public_cert.pem }}}
 
 == Creating client identities  ==
 
@@ -115,10 +115,10 @@ Now, sign your client certificate with the CA identity:
 {{{
 openssl ca -config openssl.cnf -in unique_client_uuid_here.csr \
 -md sha1 -days 3650 -notext \
--cert newcerts/ca.pem -keyfile private/ca.key \
+-cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
 -policy policy_anything -out newcerts/unique_client_uuid_here.pem 
 }}}
 
 Then copy your new cert and key to your client working directory:
  * the public cert should be copied to {{{ etc/simian/certs/unique_client_uuid_here.pem }}}
- * the private key should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} (notice the new extension)
+ * the private key should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}} (notice the new extension.)
