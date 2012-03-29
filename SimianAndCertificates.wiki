@@ -99,9 +99,11 @@ Again, guard your {{{server_private_key.pem}}} as secret, but make {{{newcerts/s
 
 The steps in *Creating server identities* above must be repeated for each client with alternative names for the cert and keyfiles.
 
-You will probably want to script this or supply default values in {{{openssl.cnf}}} to ease the administrative burden of replicating this task. For example you can define the default organization name, state/province, etc values.
+Our examples here will create key/cert pairs with naming based on the serial number that openssl increments in the file {{{serial}}}.
 
-The individual public cert and private key for each of your clients will need to be distributed to them. 
+If you want to form more specific DNs for your machines you may wish to supply default values in {{{openssl.cnf}}}. 
+
+The individual public cert and private key for each of your clients will need to be distributed to them after creation.
 
 This creates the private key and a request for a certificate from your CA:
 
@@ -110,7 +112,8 @@ rm -f client.csr
 
 openssl req -config openssl.cnf -sha1 -new -nodes \
 -out client.csr \
--keyout private/$(cat serial).pem
+-keyout private/$(cat serial).pem \
+-subj "/CN=$(cat serial)"
 }}}
 
 Now, sign your client certificate with the CA identity:
@@ -122,8 +125,25 @@ openssl ca -config openssl.cnf -in client.csr \
 -policy policy_anything
 }}}
 
-openssl will keep track of your serial number in the file {{{serial}}} and automatically generate sequentially numbered public cert file in {{{CA/newcerts/SERIALNUMBER.pem}}}. For example, your first cert will be {{{CA/newcerts/01.pem}}}. Also {{{index.txt}}} will be updated to contain a list of all certs you have signed in this small CA.
+Now you should have {{{CA/newcerts/01.pem}}} and {{{CA/private/01.pem}}}. Also {{{index.txt}}} will be updated to contain a list of all certs you have signed in this small CA, and {{{serial}}} will have been incremented.
 
 Copy your new cert and private key to your client working directory:
- * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/certs/unique_client_uuid_here.pem }}}
- * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/ssl/private_keys/unique_client_uuid_here.pem }}}
+ * the cert {{{CA/newcerts/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/certs/}}}
+ * the private key {{{CA/private/SERIALNUMBER.pem}}} should be copied to {{{ etc/simian/ssl/private_keys/}}}
+
+We can't anticipate all setup scenarios for your organization, but perhaps this general purpose shell statement would help you to package your certs/keys for each client:
+
+{{{
+
+mkdir -p dist 
+
+for cert in newcerts/[0-9]*.pem ; do 
+  bn=$(basename $cert .pem)
+  rm -rf tmp
+  mkdir -p tmp/etc/simian/ssl/{certs,private_keys}/  
+  cp newcerts/${bn}.pem tmp/etc/simian/ssl/certs/
+  cp newcerts/{server,ca}_public_cert.pem tmp/etc/simian/ssl/certs/
+  cp private/${bn}.pem tmp/etc/simian/ssl/private_keys/
+  cd tmp && tar -zcf ../dist/${bn}.tgz . && cd .. && rm -rf tmp
+done
+}}}
