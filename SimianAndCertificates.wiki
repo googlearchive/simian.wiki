@@ -6,7 +6,7 @@ TL;DR Simian uses 2 layers of certificate exchange, both SSL and custom, to make
 
 Simian makes use of X509 certificates signed by a common CA as part of its own authentication process during client connection. This exchange occurs in addition to the certificate exchange that occurs as part of SSL layer initialization.
 
-In a conventional scenario https clients and servers make use of certificate validation at the SSL layer to authenticate each other. However in standard configuration the Google frontend servers which redirect to the AppEngine backend do not make client SSL information fully available. Therefore your Simian server instance cannot verify the identity of the client purely via the SSL layer transactions.
+In a conventional scenario https clients and servers make use of certificate validation at the SSL layer to authenticate each other. However in standard configuration the Google frontend servers which redirect to the !AppEngine backend do not make client SSL information fully available. Therefore your Simian server instance cannot verify the identity of the client purely via the SSL layer transactions.
 
 Similarly, because your Simian server will offer a wildcard `*`.appspot.com SSL certificate shared by all appspot domains, just having the Simian client trust the server based on this certificate would not be sufficient to prevent certain types of man in the middle attacks to occur. 
 
