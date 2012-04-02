@@ -187,7 +187,7 @@ for cert in $(cat serials.txt) ; do
   rm -rf tmp
   mkdir -p tmp/etc/simian/ssl/{certs,private_keys}/  
   cp newcerts/${cert}.pem tmp/etc/simian/ssl/certs/
-  cp newcerts/{server,ca}_public_cert.pem tmp/etc/simian/ssl/certs/
+  cp newcerts/{server,ca}_public_cert.pem tmp/etc/simian/ssl/
   cp private/${cert}.pem tmp/etc/simian/ssl/private_keys/
   cd tmp && tar -zcf ../dist/${cert}.tgz . && cd .. && rm -rf tmp
 done
