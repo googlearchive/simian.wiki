@@ -1,0 +1,7 @@
+#summary Dynamic Manifest API
+
+= Introduction =
+
+This wiki relates to the Dynamic Manifest API. This lets you make RESTful calls to your Simian server to produce manifest changes based on various client machine properties.
+
+This wiki will be finished ASAP.
