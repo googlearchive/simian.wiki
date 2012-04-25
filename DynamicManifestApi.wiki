@@ -5,3 +5,5 @@
 This wiki relates to the Dynamic Manifest API. This lets you make RESTful calls to your Simian server to produce manifest changes based on various client machine properties.
 
 This wiki will be finished ASAP.
+
+Until then, you can explore the functional API code here: [http://code.google.com/p/simian/source/browse/trunk/src/simian/mac/api/dynamic_manifest.py]
