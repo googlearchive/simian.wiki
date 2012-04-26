@@ -2,9 +2,36 @@
 
 = Introduction =
 
-Building Simian requires python2.5, setuptools, and other third-party packages.
+Building Simian requires Xcode, Xcode Command Line Tools, !PackageMaker, python2.5 and setuptools.  You will build Simian on a local workstation, deploy it to !AppEngine, and install a package on client machines.
 
 <wiki:toc max_depth="1" />
+
+= Configure Your Workstation =
+Estimated Time: *10-60 minutes*
+== Download and Install XCode ==
+
+
+ Xcode, a free download from Apple, is required to build Simian. Simian has been tested with v4.1, v4.2, and v4.3, the latest of which is available here:
+ * !AppStore: http://itunes.apple.com/us/app/xcode/id497799835?mt=12
+ * Manual Download: http://developer.apple.com/tools/xcode/
+
+== Download and Install Command Line Tools ==
+
+ Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
+ * https://developer.apple.com/downloads/index.action
+ Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
+
+== Download and Install !PackageMaker ==
+ # Visit https://developer.apple.com/downloads/index.action
+ # Search for 'packagemaker'
+ # Download Auxiliary Tools for Xcode, which includes !PackageMaker
+ # Copy !PackageMaker to {{{/Applications/PackageMaker}}}
+ !PackageMaker now lives in {{{/Applications/PackageMaker.app}}} but Simian looks for the binary in its old location: {{{/Developer/Packagemaker}}}  To fix this create a symlink to the new location of the binary:
+
+ {{{ln -s /Applications/PackageMaker.app/Contents/MacOS/PackageMaker /Developer/PackageMaker}}}
+
+ You may need to first create the {{{/Developer}}} directory if it doesn't already exist.
+
 
 = Download Simian =
 
@@ -12,33 +39,13 @@ Estimated Time: *1 minute*
 
 Simian is available for download in two different forms:
  * Packaged tar: http://code.google.com/p/simian/downloads/list
- * svn trunk checkout: https://code.google.com/p/simian/source/checkout
-
-= Download and Install XCode and !PackageMaker =
-
-Estimated Time: *10-60 minutes*
-
-Xcode, a free download from Apple, is required to build Simian. Simian has been tested with v4.1, v4.2, and v4.3, the latest of which is available here:
-
- * !AppStore: http://itunes.apple.com/us/app/xcode/id497799835?mt=12
- * Manual Download: http://developer.apple.com/tools/xcode/
-
-Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
- * https://developer.apple.com/downloads/index.action
-
-!PackageMaker now lives in {{{/Applications/PackageMaker.app}}} but Simian looks for the binary in its old location: {{{/Developer/Packagemaker}}}.  To fix this create a symlink to the new location of the binary:
-
-{{{ln -s /Applications/PackageMaker.app/Contents/MacOS/PackageMaker /Developer/PackageMaker}}}
-
-You may need to first create the {{{/Developer}}} directory.
-
-Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
-
+ * svn checkout: https://code.google.com/p/simian/source/checkout
+ 
 = Build and Test =
 
 Estimated Time: *1-5 minutes*
 
-Once untarring Simian, run 
+Untar Simian, run 
 
    {{{make test}}} 
 
@@ -54,7 +61,8 @@ Estimated Time: *3-5 minutes*
 
  # Download and install the latest App Engine SDK: http://code.google.com/appengine/downloads.html
   * If you're on a Mac, this will download a "launcher" bundle; make sure to install the command-line utilities when prompted on the first execution of the .app. If you skipped this and would like to later install the command-line utilities, you can click "!GoogleAppEngineLauncher" -> "Make Symlnks..." in the OS X menu bar.
- # Visit http://appengine.google.com and click *Create Application* to create a new application, taking note of the Application Identifier, appid, you chose.
+  * If you've recently updated your !GoogleAppEngineLauncher you may need to do "Make Symlinks..." again.
+ # Visit http://appengine.google.com and click *Create Application* to create a new application, taking note of the Application Identifier and appid you chose.
   * It's highly recommended that you restrict access to your Google Apps domain under *Authentication Options*.
   * It's highly recommended that you keep the default of *High Replication* in *Storage Options*. For increased stability and uptime *do not* change this setting to the Master/Slave option.
 
@@ -70,6 +78,7 @@ Estimated Time: *5 minutes*
   * generates an application ID from {{{PWD/etc/simian/settings.cfg}}} {{{ domain }}} and {{{ subdomain }}} values, and updates {{{gae_bundle/app.yaml}}} accordingly.
   * compiles the !JavaScript source using the Closure Compiler Service.
   * runs {{{appcfg.py update gae_bundle/}}} to upload the bundle to App Engine.
+
 
 == Setup Simian RSA Private Key and Public Cert ==
 
