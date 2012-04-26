@@ -26,6 +26,12 @@ Xcode, a free download from Apple, is required to build Simian. Simian has been 
 Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
  * https://developer.apple.com/downloads/index.action
 
+!PackageMaker now lives in {{{/Applications/PackageMaker.app}}} but Simian looks for the binary in its old location: {{{/Developer/Packagemaker}}}.  To fix this create a symlink to the new location of the binary:
+
+{{{ln -s /Applications/PackageMaker.app/Contents/MacOS/PackageMaker /Developer/PackageMaker}}}
+
+You may need to first create the {{{/Developer}}} directory.
+
 Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
 = Build and Test =
