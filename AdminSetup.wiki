@@ -25,12 +25,8 @@ Estimated Time: *10-60 minutes*
  # Visit https://developer.apple.com/downloads/index.action
  # Search for 'packagemaker'
  # Download Auxiliary Tools for Xcode, which includes !PackageMaker
- # Copy !PackageMaker to {{{/Applications/PackageMaker}}}
- !PackageMaker now lives in {{{/Applications/PackageMaker.app}}} but Simian looks for the binary in its old location: {{{/Developer/Packagemaker}}}  To fix this create a symlink to the new location of the binary:
+ # Copy !PackageMaker to {{{/Applications/}}}
 
- {{{ln -s /Applications/PackageMaker.app/Contents/MacOS/PackageMaker /Developer/PackageMaker}}}
-
- You may need to first create the {{{/Developer}}} directory if it doesn't already exist.
 
 
 = Download Simian =
