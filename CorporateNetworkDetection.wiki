@@ -13,7 +13,9 @@ Simian admins may choose to craft their own scripts however they wish.  At Googl
 {{{
 #!/bin/bash
 
-curl -q http://internal/resource
+CORP_HTTP_SERVER="http://internalonly.example.com/resource"
+
+curl -q ${CORP_HTTP_SERVER}
 if [ "$?" = "0" ]; then
  exit 0  # on the corporate network
 else     
