@@ -22,7 +22,7 @@ Starting with 4.3 Apple has removed the Command Line Tools and !PackageMaker fro
 
 Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
-If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tools for Xcode" package from the Apple Developer site. This package includes PackageMaker. See the next section.
+If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tools for Xcode" package from the Apple Developer site. This package includes !PackageMaker. See the next section.
 
 == Download and Install !PackageMaker ==
  # Visit https://developer.apple.com/downloads/index.action
