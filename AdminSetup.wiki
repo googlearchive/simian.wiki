@@ -21,6 +21,8 @@ Estimated Time: *10-60 minutes*
  * https://developer.apple.com/downloads/index.action
  Alternatively, the Command Line Tools may be installed within Xcode via  [https://developer.apple.com/library/ios/#documentation/DeveloperTools/Conceptual/WhatsNewXcode/Articles/xcode_4_3.html Xcode -> Preferences -> Downloads].
 
+If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tools for Xcode" package from the Apple Developer site.
+
 == Download and Install !PackageMaker ==
  # Visit https://developer.apple.com/downloads/index.action
  # Search for 'packagemaker'
