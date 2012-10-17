@@ -1,4 +1,4 @@
-#summary Dynamic Manifest API
+#summary RESTful API to programmatically manipulate manifest modifications.
 
 = Introduction =
 
