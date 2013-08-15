@@ -36,6 +36,8 @@ Estimated Time: *1 minute*
 
 Simian is available for download in SVN:
  * svn checkout: https://code.google.com/p/simian/source/checkout
+
+In the future, to update to newer releases in SVN, run "svn up"
  
 = Build and Test =
 
