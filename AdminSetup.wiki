@@ -34,8 +34,7 @@ If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tool
 
 Estimated Time: *1 minute*
 
-Simian is available for download in two different forms:
- * Packaged tar: http://code.google.com/p/simian/downloads/list
+Simian is available for download in SVN:
  * svn checkout: https://code.google.com/p/simian/source/checkout
  
 = Build and Test =
