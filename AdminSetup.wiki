@@ -1,4 +1,4 @@
-#summary Setup your admin machine for server deployment and management.
+  #summary Setup your admin machine for server deployment and management.
 
 = Introduction =
 
@@ -34,8 +34,8 @@ If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tool
 
 Estimated Time: *1 minute*
 
-Simian is available for download in SVN:
- * svn checkout: https://code.google.com/p/simian/source/checkout
+Simian is available for download in SVN: https://code.google.com/p/simian/source/checkout
+ * {{{svn checkout http://simian.googlecode.com/svn/ simian}}}
 
 In the future, to update to newer releases in SVN, run "svn up"
  
