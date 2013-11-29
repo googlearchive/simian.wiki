@@ -1,4 +1,4 @@
-  #summary Setup your admin machine for server deployment and management.
+#summary Setup your admin machine for server deployment and management.
 
 = Introduction =
 
