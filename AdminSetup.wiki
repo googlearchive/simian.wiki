@@ -43,7 +43,7 @@ In the future, to update to newer releases in SVN, run "svn up"
 
 Estimated Time: *1-5 minutes*
 
-Untar Simian, run 
+Change directory to the SVN checkout trunk, where {{{Makefile}}} is present, and run:
 
    {{{make test}}} 
 
