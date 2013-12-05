@@ -2,11 +2,17 @@
 
 = Packaging a Deployable Client =
 
- # Before you start packaging a client, you should first complete the [AdminSetup] and [Configuration] docs.
- # Execute {{{make dmg}}} to create a DMG to deploy to your fleet. Some users have reported the need: {{{sudo make dmg}}}.
- # Note that this DMG includes both Simian and Munki for initial deployment convenience.  Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, etc.
+Before you start packaging a client, you should first complete the [AdminSetup] and [Configuration] docs.
 
-= Certificates =
+Furthermore, you should either have certificates ready for re-use or follow [SimianAndCertificates] to create certificates for your client(s). The following files must exist in your working directory:
+ * {{{PWD/etc/simian/ssl/ca_public_cert.pem}}}
+ * {{{PWD/etc/simian/ssl/server_public_cert.pem}}}
+
+Execute {{{make dmg}}} to create a DMG to deploy to your fleet. Some users have reported the need: {{{sudo make dmg}}}.
+
+Note that this DMG includes both Simian and Munki for initial deployment convenience.  Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, etc.
+
+= Client Certificates =
 
 The Simian package generated above will create empty directories {{{/etc/simian/ssl/certs/}}} and {{{/etc/simian/ssl/private_key/}}}. 
 Simian admins must come up with their own mechanism for assigning and distributing certificates to client machines.
