@@ -10,7 +10,13 @@ Furthermore, you should either have certificates ready for re-use or follow [Sim
 
 Execute {{{make dmg}}} to create a DMG to deploy to your fleet. Some users have reported the need: {{{sudo make dmg}}}.
 
-Note that this DMG includes both Simian and Munki for initial deployment convenience.  Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, etc.
+Note that this DMG includes both Simian and Munki for initial deployment convenience.
+
+= Advanced Configuration =
+
+Advanced users should inspect the Makefile to see how a separate Simian PKG can be built, how to adjust the Munki version, and more.
+
+For example, to build using a particular Munki version, update {{{ MUNKI_VERSION }}} to the desired [http://munkibuilds.org Munki build number].  Keep in mind, Munki has it's own stable release cycles, and not all builds are meant for wide use.  Thus, [https://code.google.com/p/simian/source/detail?r=248 we update the Makefile] at stable milestones set by Munki's founder with the help of a community of testers.
 
 = Client Certificates =
 
