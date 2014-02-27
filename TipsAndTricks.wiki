@@ -1,0 +1,17 @@
+#summary Tips and Tricks.
+
+= Introduction =
+
+On this wiki page we will collect tips and tricks that you won't need in normal day to day operation of Simian, but may contribute to getting you out of a configuration mistake, etc.
+
+= Client =
+
+To be continued...
+
+= Server (AppEngine) =
+
+To be continued...
+
+= OS X = 
+
+To be continued...
