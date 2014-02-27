@@ -88,7 +88,7 @@ See the wiki section SimianAndCertificates for more information about certificat
 
 After creating your private key and certificates, visit the Admin Tools -> Config section of your Simian web UI to upload them to the server.  e.g. if your site is example.appspot.com: https://example.appspot.com/admin/config
 
-If you need to re-populate a new Simian server certificate and key onto your Simian server see our [TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key tips and tricks] wiki for more information.
+If you need to re-populate a new Simian server certificate and key onto your Simian server see our [TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key._I tips and tricks] wiki for more information.
 
 = Packaging a Deployable Client =
 
