@@ -8,7 +8,7 @@ On this wiki page we will collect tips and tricks that you won't need in normal 
 
 To be continued...
 
-= Server (AppEngine) =
+= Server =
 
 To be continued...
 
