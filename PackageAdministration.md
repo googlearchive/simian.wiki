@@ -92,7 +92,7 @@ simianadmin --upload --package bar.dmg --catalogs unstable,testing --manifests u
   --install_types managed_installs --description "Bar Desc" --unattended_install
 ```
 
-For more on Unattended Installs, see the [Munki Unattended Installs and Uninstalls documentation](http://code.google.com/p/munki/wiki/PkginfoFiles#Unattended_Installs_and_Uninstalls).
+For more on Unattended Installs, see the [Munki Unattended Installs and Uninstalls documentation](http://code.google.com/p/munki/PkginfoFiles#Unattended_Installs_and_Uninstalls).
 
 ### Upload new force\_install\_after\_date install to the unstable tracks
 ```
@@ -105,7 +105,7 @@ and then add something like the following to your pkginfo:
 <date>2011-10-26T13:00:00Z</date>
 ```
 
-For more on Forced Installs, see the [Munki Forced Installs documentation](http://code.google.com/p/munki/wiki/PkginfoFiles#Force_Install_After_Date).
+For more on Forced Installs, see the [Munki Forced Installs documentation](http://code.google.com/p/munki/PkginfoFiles#Force_Install_After_Date).
 
 ### Upload package for use with Dynamic Manifests
 Notice below that the "--manifests" flag is omitted; this causes the package to be uploaded and available in the specified catalog(s), but not get advertised to any client manifests. The use case here would be to advertise the package to a single or subset of clients using Dynamic Manifests.

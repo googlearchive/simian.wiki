@@ -49,7 +49,7 @@ to build and run tests. Dependency problems will be shaken out in the beginning 
 
 Your build is unlikely to work until ` make test ` completes with all tests passing.  When all the tests pass, your Python installation is OK and you can proceed.
 
-For more on testing, please see the [Testing wiki](wiki/Testing).
+For more on testing, please see the [Testing wiki](Testing).
 
 # Obtain an App Engine instance
 
@@ -66,7 +66,7 @@ Estimated Time: **3-5 minutes**
 
 Estimated Time: **5 minutes**
 
-  1. Make configuration modifications in ` PWD/etc/simian ` per the [Configuration](wiki/Configuration) Wiki.
+  1. Make configuration modifications in ` PWD/etc/simian ` per the [Configuration](Configuration) Wiki.
     * This includes editing ` PWD/etc/simian/settings.cfg `.
   1. To deploy to App Engine, run ` make release `, which:
     * creates a bundle to upload to App Engine.
@@ -86,10 +86,10 @@ See the wiki section SimianAndCertificates for more information about certificat
 
 After creating your private key and certificates, visit the Admin Tools -> Config section of your Simian web UI to upload them to the server.  e.g. if your site is example.appspot.com: https://example.appspot.com/admin/config
 
-If you need to re-populate a new Simian server certificate and key onto your Simian server see our [tips and tricks](wiki/TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key._I) wiki for more information.
+If you need to re-populate a new Simian server certificate and key onto your Simian server see our [tips and tricks](TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key._I) wiki for more information.
 
 # Packaging a Deployable Client
 
 Estimated Time: **5 minutes**
 
-If you've completed the above, you're ready to package a client for deployment.  Please see [PackagingDeployableClient](wiki/PackagingDeployableClient) for more information.
+If you've completed the above, you're ready to package a client for deployment.  Please see [PackagingDeployableClient](PackagingDeployableClient) for more information.

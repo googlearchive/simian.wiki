@@ -1,8 +1,8 @@
 # Packaging a Deployable Client
 
-Before you start packaging a client, you should first complete the [AdminSetup](wiki/AdminSetup) and [Configuration](wiki/Configuration) docs.
+Before you start packaging a client, you should first complete the [AdminSetup](AdminSetup) and [Configuration](Configuration) docs.
 
-Furthermore, you should either have certificates ready for re-use or follow [SimianAndCertificates](wiki/SimianAndCertificates) to create certificates for your client(s). The following files must exist in your working directory:
+Furthermore, you should either have certificates ready for re-use or follow [SimianAndCertificates](SimianAndCertificates) to create certificates for your client(s). The following files must exist in your working directory:
   * ` PWD/etc/simian/ssl/ca_public_cert.pem `
   * ` PWD/etc/simian/ssl/server_public_cert.pem `
 

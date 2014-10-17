@@ -18,7 +18,7 @@ Ran 55 tests in 0.018s
 OK
 ```
 
-If any test fails and you haven't modified the code, you're likely missing a dependency. See [AdminSetup wiki](wiki/AdminSetup) to make sure you followed the install process.
+If any test fails and you haven't modified the code, you're likely missing a dependency. See [AdminSetup wiki](AdminSetup) to make sure you followed the install process.
 
 You may see log output as the tests are running. This is not a problem, it just means that logging code is being called which has not been mocked out, and error conditions are being tested. For example:
 

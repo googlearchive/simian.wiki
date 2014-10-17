@@ -10,7 +10,7 @@ There are two options:
 
   1. In the web-based Admin UI, on the side menu, click Manifests -> Modifications Admin, select a Mod Type (see below), desired Install Types, a Munki Package Name, and (optionally) which Manifests the modification applies to.
 
-  1. Programmatically interact with the [Dynamic Manifests API](wiki/DynamicManifestApi).
+  1. Programmatically interact with the [Dynamic Manifests API](DynamicManifestApi).
 
 # Modification Types
 

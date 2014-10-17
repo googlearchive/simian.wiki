@@ -128,7 +128,7 @@ Note that openssl has created ` newcerts/01.pem ` in addition to ` newcerts/serv
 
 Guard your ` private/server_private_key.pem ` as secret and use it in your Simian server configuration. Make ` newcerts/server_public_cert.pem ` part of your Simian configuration, as `  etc/simian/ssl/server_public_cert.pem  `
 
-Note: If you have created a **new** Simian server certificate and key for a Simian server that has already been configured, you will want to delete the old certificate and key on the server. See our [tips and tricks](wiki/TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key._I) wiki for more information.
+Note: If you have created a **new** Simian server certificate and key for a Simian server that has already been configured, you will want to delete the old certificate and key on the server. See our [tips and tricks](TipsAndTricks#I_need_to_delete_my_server's_public_cert_and_private_key._I) wiki for more information.
 
 ## Creating client identities
 

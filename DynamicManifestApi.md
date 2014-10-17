@@ -1,6 +1,6 @@
 # Introduction
 
-If you're not already familiar with the concept of Dynamic Manifests, please refer to [Wiki documentation](wiki/DynamicManifests) which overviews the feature.
+If you're not already familiar with the concept of Dynamic Manifests, please refer to [Wiki documentation](DynamicManifests) which overviews the feature.
 
 This document relates to the Dynamic Manifest API, which lets you make RESTful calls to your Simian server to add/remove manifest modifications.
 
