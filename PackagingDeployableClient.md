@@ -39,7 +39,7 @@ If you do not get an ` Auth1Token ` and the debug output doesn't make it clear w
 
 # Configuring Munki
 
-This section is a work in progress, but the [Munki project page](http://code.google.com/p/munki) is the best place to refer for now.
+This section is a work in progress, but the [Munki project page](https://github.com/munki/munki/) is the best place to refer for now.
 
 > The Simian package generated above will set the full URL to your Simian Server in the ` /Library/Preferences/ManagedInstalls.plist ` SoftwareRepoURL property.
     * You can change this with ` defaults write /Library/Preferences/ManagedInstalls SoftwareRepoURL https://appid.appspot.com `

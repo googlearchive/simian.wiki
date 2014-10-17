@@ -71,7 +71,7 @@ If defined, the Munki client uses its configuration option SoftwareRepoURL as th
 
 # Simian Client / Munki
 
-As a basis for the client side of Simian, the open source tool [Munki](http://code.google.com/p/munki) is used. Munki is written in Python/Py-Obj-C, which ships with Mac OS X, and has a fairly mature community of Mac admin consumers and open-source contributors.
+As a basis for the client side of Simian, the open source tool [Munki](https://github.com/munki/munki) is used. Munki is written in Python/Py-Obj-C, which ships with Mac OS X, and has a fairly mature community of Mac admin consumers and open-source contributors.
 
 Munki needs three important server side resources, which must be available through the HTTP protocol.
   * The **catalog** file contains a list of available software package and their meta information, like the name, the version numbers or the package size.
