@@ -4,11 +4,11 @@
 
 Admins can see what catalogs and manifest packages are in with a glance, quickly view pkginfo plists, download package DMGs, etc.
 
-> <img src='https:///github.com/google/simian/wiki/img/package_admin.png' />
+> <img src='https://github.com/google/simian/wiki/img/package_admin.png' />
 
 To upload a new package, use HTML forms to upload a pkginfo directly copied/pasted from makepkginfo, and a DMG associated with the pkginfo.
 
-> <img src='https://github.com/google/simian/wiki-history/r63/img/new_pkginfo.png' />
+> <img src='https://github.com/google/simian/wiki/img/new_pkginfo.png' />
 
 Then common HTML form controls to change the details of the meta-data; set install\_types, unattended\_install mode, display\_name, description, and more.  Below you’ll see Photoshop is not in any base manifest, as we’ll only want to deploy it to specific users or hosts.
 
@@ -24,7 +24,7 @@ Optionally, use Manifest Modifications to push the package to a set of Users, Ho
 
 All Package changes are logged, and pkginfo plist diffs make it very easy to see what changed.
 
-> <img src='https://github.com/google/simian/wiki-history/r67/img/package_log.png' />
+> <img src='https://github.com/google/simian/wiki/img/package_log.png' />
 
 # Host Report
 
