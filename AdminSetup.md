@@ -1,6 +1,6 @@
 # Introduction
 
-Building Simian requires Xcode, Xcode Command Line Tools, PackageMaker, python2.5 and setuptools.  You will build Simian on a local workstation, deploy it to AppEngine, and install a package on client machines.
+Building Simian requires Xcode, Xcode Command Line Tools, PackageMaker, python2.5 and setuptools.  You will build Simian on a local workstation, deploy it to App Engine, and install a package on client machines.
 
 (TODO: Add table of contents.)
 
@@ -60,6 +60,7 @@ Estimated Time: **3-5 minutes**
     * If you've recently updated your GoogleAppEngineLauncher you may need to do "Make Symlinks..." again.
   1. Visit http://appengine.google.com and click **Create Application** to create a new application, taking note of the Application Identifier and appid you chose.
     * It's highly recommended that you restrict access to your Google Apps domain under **Authentication Options**.
+        * If you do this, then you must authorize the application by following [Configuring Google Apps to Authenticate on Appspot](https://cloud.google.com/appengine/articles/auth).
     * It's highly recommended that you keep the default of **High Replication** in **Storage Options**. For increased stability and uptime **do not** change this setting to the Master/Slave option.
 
 # Configuration and App Engine deployment
