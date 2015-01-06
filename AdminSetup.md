@@ -69,7 +69,7 @@ Estimated Time: **5 minutes**
 
   1. Make configuration modifications in ` PWD/etc/simian ` per the [Configuration](Configuration) Wiki.
     * This includes editing ` PWD/etc/simian/settings.cfg `.
-  1. To deploy to App Engine, run ` make release `, which:
+  1. To deploy to App Engine, run ` make release ` or ` make release_with_oauth `, which:
     * creates a bundle to upload to App Engine.
     * symlinks various Python dependencies in the bundle.
     * generates an application ID from ` PWD/etc/simian/settings.cfg ` `  domain  ` and `  subdomain  ` values, and updates ` gae_bundle/app.yaml ` accordingly.
