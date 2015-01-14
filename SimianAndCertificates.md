@@ -28,7 +28,7 @@ The following files should exist in ` /etc/simian/ssl/private_keys/ `:
 
 Note that below we propose a naming scheme of using the Apple hardware serial number for the client uuid.
 
-The certificates/keys above are not used for the HTTPS transport itself.  Rather they are used during the additional authentication steps that occur between the Simian client/server.  See the **Custom Authentication** section of DesignDocument for more information.
+The certificates/keys above are not used for the HTTPS transport itself.  Rather they are used during the additional authentication steps that occur between the Simian client/server.  See the **Custom Authentication** section of [[DesignDocument]] for more information.
 
 # Considerations
 
