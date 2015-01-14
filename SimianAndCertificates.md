@@ -95,7 +95,7 @@ If you had used default openssl values the output should be something like:
 
 > ` issuer= /C=AU/ST=Some-State/O=Internet Widgits Pty Ltd `
 
-Note that this output format differs from how DNs are specified in Simian's ` etc/simian/common.cfg `, which would be ` C=AU,ST=Some-State,O=Internet Widgits Pty Ltd `, note the commas.
+Note that this output format differs from how DNs are specified in Simian's ` etc/simian/settings.cfg `, which would be ` C=AU,ST=Some-State,O=Internet Widgits Pty Ltd `, note the commas.
 
 When you upload the CA certificate to Simian's config pages it will also automatically determine the ` required_issuer ` value. You could copy+paste the setting from there.
 
