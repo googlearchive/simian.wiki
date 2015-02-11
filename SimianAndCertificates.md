@@ -136,53 +136,57 @@ Each Simian client needs its own cert and key also. The steps are the same as we
 
 We will use a naming scheme where the certificate Common Name is based on the machine's Apple serial number. This coincides well with the behavior of the ` simianfacter ` tool, which prints the machine serial number value for the ` certname ` value if no other value is defined. This simplifies your client configuration.
 
-If you want to form more specific DNs for your machines you may wish to supply default values in ` openssl.cnf ` and tweak our example openssl commands. Note that you must have a Common Name attribute no matter how you structure the rest of your client certificate DNs.
+If you want to form more specific DNs for your machines you may wish to supply default values in ` openssl.cnf ` and tweak our example openssl commands. Note that you must have a `commonName` (`cn`) attribute no matter how you structure the rest of your client certificate DNs.
 
-To get started with our examples put a list of your hardware serial numbers into a file. Each serial number should be on its own line or separated by spaces. For example, if you have two machines, run:
+To get started with our examples put a list of your hardware serial numbers into a file. Each serial number should be on its own line or separated by spaces. 
 
-```
-echo W1234567ABC W2345678DEF > serials.txt
-```
+Each of these space separated names will become the `commonName` (`cn`) property in your x509 certificate DN.
 
-The following step will create a private key and signed certificate for each machine listed in serials.txt:
+For example, if you have two machines, run this to generate a list of clients:
 
 ```
+echo W1234567ABC W2345678DEF > cns.txt
+```
 
-for serial in $(cat serials.txt) ; do 
+**Note: Your client machine names should not contain spaces and use only legal characters for your filesystem, or fewer. Keep it simple.**
+
+The following step will create a private key and signed certificate for each machine listed in `cns.txt`:
+
+```
+for cn in $(cat cns.txt) ; do 
 
   rm -f client.csr
 
   openssl req -config openssl.cnf -sha1 -new -nodes \
   -out client.csr \
-  -keyout private/${serial}.pem \
-  -subj "/CN=${serial}"
+  -keyout "private/${cn}.pem" \
+  -subj "/CN=${cn}"
 
   openssl ca -config openssl.cnf -in client.csr \
   -md sha1 -days 3650 -notext \
   -cert newcerts/ca_public_cert.pem -keyfile private/ca.key \
-  -out newcerts/${serial}.pem \
+  -out "newcerts/${cn}.pem" \
   -policy policy_anything \
   -passin env:CAPASS -batch
 
 done
-
 ```
 
 Now you should have generated signed certs and keys for your machines. Also openssl will have written an index of certificates into ` index.txt `.
 
 Each of your clients need to have only their **own** cert and private key populated to specific places on their filesystem:
-  * the cert ` CA/newcerts/SERIALNUMBER.pem ` should be copied to `  /etc/simian/ssl/certs/ `
-  * the private key ` CA/private/SERIALNUMBER.pem ` should be copied to `  /etc/simian/ssl/private_keys/ `
+  * the cert ` CA/newcerts/COMMONNAME.pem ` should be copied to `  /etc/simian/ssl/certs/ `
+  * the private key ` CA/private/COMMOMNAME.pem ` should be copied to `  /etc/simian/ssl/private_keys/ `
 
 We can't anticipate all the methods you may have to deliver these individual files to your specific clients.
 
-However the following general purpose shell statement may help you by packaging all of your generated certs/keys for distribution to each individual client, based on the hardware serial numbers you defined in ` serials.txt `.
+However the following general purpose shell statement may help you by packaging all of your generated certs/keys for distribution to each individual client, based on the hardware serial numbers you defined in ` cns.txt `.
 
 ```
 
 mkdir -p dist 
 
-for cert in $(cat serials.txt) ; do
+for cert in $(cat cns.txt) ; do
 
   rm -rf tmp
   mkdir -p tmp/etc/simian/ssl/{certs,private_keys}/  
