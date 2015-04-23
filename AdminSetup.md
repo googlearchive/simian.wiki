@@ -33,7 +33,7 @@ If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tool
 Estimated Time: **1 minute**
 
 Simian is available for download via Git:
-  * ` git clone https://github.com/google/simian.git `
+  * Open Terminal and execute, ` git clone https://github.com/google/simian.git `
 
 In the future, to update to newer releases in Git, run "git pull"
 
@@ -41,7 +41,7 @@ In the future, to update to newer releases in Git, run "git pull"
 
 Estimated Time: **1-5 minutes**
 
-Change directory to the Git clone, where ` Makefile ` is present, and run:
+Change directory to the Git clone (e.g. ` cd simian `), where ` Makefile ` is present, and run:
 
 > ` make test `
 
