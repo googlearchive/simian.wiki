@@ -48,7 +48,7 @@ Admins can see the number of 30, 14, 7, and 1 day active clients, as well as the
 
 The Apple Updates UI allows admins to select which groups of computers various Apple Updates are made available to. Updates will auto-promote from unstable to testing a few days after Apple releases them, then testing to stable 7 days after testing (or the following Wednesday).
 
-We hope to soon add functionality here allowing admins to choose if a particular update should install in the background, similar to unattended\_install, or forcefully install and reboot the computer, similar to force\_install\_after\_date.
+Admins can instruct Munki to install particular updates in the background, similar to unattended\_install, or forcefully install and reboot the computer, similar to force\_install\_after\_date.
 
 <img src='https://github.com/google/simian/wiki/img/apple_updates_admin.png' />
 
