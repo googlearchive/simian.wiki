@@ -21,21 +21,28 @@ For example, to build using a particular Munki version, update `  MUNKI_VERSION 
 The Simian package generated above will create empty directories ` /etc/simian/ssl/certs/ ` and ` /etc/simian/ssl/private_key/ `.
 Simian admins must come up with their own mechanism for assigning and distributing certificates to client machines.
 
-# Testing Simian Auth
+# Testing Simian Authentication
 
-To test Simian configurations, including the validity of your certificates and communication with the server, you can execute the following command:
+To test Simian configurations, including the validity of your certificates and communication with the server, you can execute one of the following commands:
 
+Simian-2.4:
 ```
-simianauth --debug
+sudo /usr/local/munki/preflight --debug
 ```
 
-This should plenty of debug output, ending in a line containing an ` Auth1Token ` similar to below:
+The final line should contain, "Preflight completed successfully."
+
+
+Simian-2.3 and earlier:
+```
+sudo /usr/local/bin/simianauth --debug
+```
+
+The final line should contain an ` Auth1Token ` similar to below:
 
 ```
 Auth1Token=OTYyeDQzN3E2ODA0NzQ0NTQzMzI1MDQwzTUzMjQ5NTM1NjI1NjM=; secure; httponly;
 ```
-
-If you do not get an ` Auth1Token ` and the debug output doesn't make it clear why, please copy/paste the debug output into an email to [simian-discuss@googlegroups.com](mailto:simian-discuss@googlegroups.com)
 
 # Configuring Munki
 
