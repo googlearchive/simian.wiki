@@ -22,11 +22,6 @@ Alternatively, the Command Line Tools may be installed within Xcode via, Xcode -
 
 If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tools for Xcode" package from the Apple Developer site. This package includes PackageMaker. See the next section.
 
-## Download and Install PackageMaker
-  1. Visit https://developer.apple.com/downloads/index.action?name=PackageMaker
-  1. Download Auxiliary Tools for Xcode, which includes PackageMaker
-  1. Copy PackageMaker (it's an app bundle) to ` /Applications/ `
-
 # Download Simian
 
 Estimated Time: **1 minute**
