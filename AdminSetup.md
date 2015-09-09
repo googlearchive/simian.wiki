@@ -1,6 +1,6 @@
 # Introduction
 
-Building Simian requires Xcode, Xcode Command Line Tools, PackageMaker, python2.5 and setuptools.  You will build Simian on a local workstation, deploy it to App Engine, and install a package on client machines.
+Building Simian requires Xcode, Xcode Command Line Tools, pkgbuild, python2.6 and setuptools.  You will build and package Simian on a local OS X 10.7 (or greater) workstation, deploy it to App Engine, and install the package on client machines.
 
 (TODO: Add table of contents.)
 
@@ -15,12 +15,10 @@ Xcode, a free download from Apple, is required to build Simian. Simian has been 
 
 ## Download and Install Command Line Tools
 
-Starting with Xcode 4.3 Apple has removed the Command Line Tools and PackageMaker from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
+Starting with Xcode 4.3 Apple has removed the Command Line Tools from Xcode, therefore they now must be installed manually. They're available from the Apple Developer Tools site, which requires a (free) Apple developer account:
   * https://developer.apple.com/downloads/index.action
 
 Alternatively, the Command Line Tools may be installed within Xcode via, Xcode -> Preferences -> Downloads.
-
-If using Xcode 4.3.2 or later you will also need to download the "Auxiliary Tools for Xcode" package from the Apple Developer site. This package includes PackageMaker. See the next section.
 
 # Download Simian
 
