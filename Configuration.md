@@ -36,13 +36,13 @@ Simian is designed to harvest necessary machine info from Puppet's "facter" comm
     * default: most common user from `  last -100  `
   * **hostname**: the Mac machine name.
     * default: value from Obj-C `  SystemConfiguration.SCDynamicStoreCopyComputerName  `
-  * **configtrack**: the Puppet track/manifest the machine is on.
+  * **configtrack**: the Puppet manifest release track, for reporting purposes only; does not effect Simian functionality.
     * default: empty
-  * **simiantrack**: the Simian track/manifest the machine is on.
+  * **simiantrack**: determines which base manifest the client will receive: unstable, testing or stable.
+    * default: empty, which the server will treat as "stable"
+  * **site**: the site or campus the machine is located in, for reporting purposes only (i.e. NYC)
     * default: empty
-  * **site**: the site the machine is located in.
-    * default: empty
-  * **location**: the location the machine is located in.
+  * **location**: the location the machine is located in, for reporting purposes only (i.e. US-NYC-LOC1)
     * default: empty
 
 ### Example
