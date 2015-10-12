@@ -6,8 +6,8 @@ When detected, the client requests to exit, but the Simian server may decide to 
 # Mobile Hotspot / Tethering Detection
 * Android Bluetooth and WiFi (WAP) tethering.
 * Various USB WWAN cards using ppp0.
-* iOS Bluetooth and WiFi (WAP) tethering (*coming soon*)
-* MiFi WiFi mobile hotspot (*coming soon*)
+* iOS Bluetooth and WiFi (WAP) tethering.
+* MiFi WiFi mobile hotspot.
 
 # Netblock Detection
 In addition to local tethering detection, the Simian server has the ability to instruct clients to exit if they're connecting from a predefined set of netblocks.  These netblocks can be configured in the Simian Admin UI, at Admin Tools -> IP Blacklist.
