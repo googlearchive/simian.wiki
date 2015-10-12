@@ -1,3 +1,4 @@
+# Network Detection Backoff
 In effort to avoid incurring costly fees, bogging down shared connections, etc., the Simian client attempts to detect if a device is connected via a network which may be undesirable for downloading updates (i.e. mobile tethering, inflight WiFi, etc.).
 
 When detected, the client requests to exit, but the Simian server may decide to force the client to continue execution. This is useful in cases where a critical security update needs to be installed, the client hasn't successfully executed for an extended period of time, etc.
