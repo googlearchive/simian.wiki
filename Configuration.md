@@ -4,8 +4,6 @@ The path ` /etc/simian/ ` is used to store all Simian configurations. This direc
 
 A path for editing a working copy of the configuration directory is created by the distribution at ` PWD/etc/simian/ `.
 
-` make install ` creates ` /etc/simian/ ` and copies the working configuration directory.
-
 # Configuration Files
 
 The configuration file ` /etc/simian/settings.cfg ` is read by the client each time it runs.
@@ -66,3 +64,7 @@ site = MTV
 location = US-MTV-FOO
 
 ```
+
+### Validation
+
+Running ` make client_config ` from the working directory will validate the above configuration.
